@@ -52,3 +52,9 @@ data/
 minio_data/
 postgres_data/
 
+
+# Node / Angular Admin Portal
+node_modules/
+dist/
+.angular/
+*.db

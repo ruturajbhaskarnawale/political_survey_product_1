@@ -81,3 +81,4 @@ curl http://localhost:8000/health
   detect-secrets scan --baseline .secrets.baseline
   ```
 - No AI provider API keys or master credentials reside in the mobile client.
+

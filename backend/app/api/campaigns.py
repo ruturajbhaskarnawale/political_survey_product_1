@@ -44,3 +44,4 @@ async def create_campaign(
     await db.commit()
     await db.refresh(campaign)
     return campaign
+

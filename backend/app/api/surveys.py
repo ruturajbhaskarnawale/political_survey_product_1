@@ -321,3 +321,4 @@ async def withdraw_consent(
 
     await db.commit()
     return {"status": "SUCCESS", "message": "Consent withdrawn, audio purged, survey marked WITHDRAWN"}
+

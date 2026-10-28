@@ -210,3 +210,4 @@ class RetentionPolicy(Base):
     auto_delete_enabled = Column(Boolean, default=True, nullable=False)
     last_run_at = Column(DateTime(timezone=True), nullable=True)
     created_at = Column(DateTime(timezone=True), default=utc_now, nullable=False)
+

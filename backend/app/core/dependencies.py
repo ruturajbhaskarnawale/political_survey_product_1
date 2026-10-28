@@ -81,3 +81,4 @@ def require_roles(allowed_roles: List[UserRole]):
             )
         return ctx
     return role_checker
+

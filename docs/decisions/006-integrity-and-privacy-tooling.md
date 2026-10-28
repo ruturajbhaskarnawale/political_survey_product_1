@@ -48,3 +48,4 @@ Milestone M5 implements the core integrity, fraud prevention, and voter privacy 
   - Verified conversational speaker diarization.
 - Full backend suite: 18/18 tests passing.
 - Mobile suite: 8/8 tests passing, 0 analyzer issues.
+

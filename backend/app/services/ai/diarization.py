@@ -75,3 +75,4 @@ class RuleAndAcousticDiarizer(SpeakerDiarizer):
             ))
             
         return diarized
+

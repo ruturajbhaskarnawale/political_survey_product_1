@@ -62,6 +62,11 @@ class Campaign(Base):
     target_area = Column(String(255), nullable=True)
     survey_template = Column(JSON, nullable=True)
     taxonomy_version = Column(String(32), default="v1.0", nullable=False)
+    custom_taxonomy = Column(JSON, nullable=True)
+    glossary = Column(JSON, nullable=True)
+    quotas = Column(JSON, nullable=True)
+    blackout_start = Column(DateTime(timezone=True), nullable=True)
+    blackout_end = Column(DateTime(timezone=True), nullable=True)
     created_at = Column(DateTime(timezone=True), default=utc_now, nullable=False)
     is_active = Column(Boolean, default=True, nullable=False)
 
@@ -74,6 +79,9 @@ class Survey(Base):
     surveyor_id = Column(String(64), ForeignKey("users.user_id"), nullable=False, index=True)
     
     state = Column(Enum(SurveyState), default=SurveyState.DRAFT, nullable=False, index=True)
+    booth_id = Column(String(64), nullable=True, index=True)
+    ward_id = Column(String(64), nullable=True)
+    demographics = Column(JSON, nullable=True)
     device_id = Column(String(128), nullable=True)
     app_version = Column(String(32), nullable=True)
     

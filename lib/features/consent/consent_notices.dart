@@ -58,3 +58,4 @@ class ConsentNotice {
     return notices[languageCode] ?? notices['en']!;
   }
 }
+

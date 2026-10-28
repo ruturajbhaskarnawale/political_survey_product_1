@@ -12,6 +12,8 @@ class ReviewQueueItem {
   final double confidence;
   final String reviewStatus;
   final String surveyorId;
+  final String? fraudLevel;
+  final List<String>? fraudReasons;
 
   const ReviewQueueItem({
     required this.classificationId,
@@ -25,6 +27,8 @@ class ReviewQueueItem {
     required this.confidence,
     required this.reviewStatus,
     required this.surveyorId,
+    this.fraudLevel,
+    this.fraudReasons,
   });
 }
 
@@ -136,6 +140,39 @@ class _SupervisorReviewScreenState extends State<SupervisorReviewScreen> {
                       children: [
                         Text('Topic: ${item.topic} • Relevance: ${item.relevance.toUpperCase()}'),
                         Text('Surveyor: ${item.surveyorId} • Offset: ${(item.startMs / 1000).toStringAsFixed(1)}s', style: const TextStyle(fontSize: 11)),
+                        if (item.fraudLevel != null) ...[
+                          const SizedBox(height: 4),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: item.fraudLevel == 'high'
+                                  ? Colors.red.shade100
+                                  : item.fraudLevel == 'medium'
+                                      ? Colors.amber.shade100
+                                      : Colors.grey.shade200,
+                              borderRadius: BorderRadius.circular(4),
+                              border: Border.all(
+                                color: item.fraudLevel == 'high'
+                                    ? Colors.red
+                                    : item.fraudLevel == 'medium'
+                                        ? Colors.orange
+                                        : Colors.grey,
+                              ),
+                            ),
+                            child: Text(
+                              'FRAUD RISK: ${item.fraudLevel!.toUpperCase()}',
+                              style: TextStyle(
+                                fontSize: 10,
+                                fontWeight: FontWeight.bold,
+                                color: item.fraudLevel == 'high'
+                                    ? Colors.red.shade900
+                                    : item.fraudLevel == 'medium'
+                                        ? Colors.brown.shade900
+                                        : Colors.black87,
+                              ),
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                     trailing: ElevatedButton.icon(

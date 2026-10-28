@@ -33,3 +33,4 @@ Milestone M4 establishes the regulatory oversight, human-in-the-loop auditabilit
   - Verified supervisor correction creation, `ReviewEvent` logging, and old/new value preservation.
   - Verified automated retention purge unlinking physical files and updating DB state.
 - Mobile widget test (`supervisor_review_test.dart`): Verified UI queue rendering, dialog interaction, text entry, and callback invocation with 0 analyzer issues and all tests passing.
+

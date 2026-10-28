@@ -46,3 +46,4 @@ class ClassifierProvider(ABC):
     ) -> List[ClassifiedSegment]:
         """Classify transcript segments with relevance, topic, sentiment, and confidence."""
         pass
+

@@ -116,3 +116,4 @@ if __name__ == "__main__":
     report = asyncio.run(run_language_benchmark())
     import pprint
     pprint.pprint(report)
+

@@ -8,3 +8,4 @@
 2. **Missing Consent**: This prototype captures audio without presenting or logging DPDP-compliant consent notices.
 3. **No Offline Queue**: Captures audio directly in memory via Streamlit, offering no offline-first resilience or state persistence.
 4. **No Multi-tenancy**: Global state without tenant boundaries.
+

@@ -30,3 +30,4 @@ The product requirements require an evidence-first, DPDP-compliant field-survey 
 ## Consequences
 - Safe starting point for M1 and M2 without risk of credential leakage.
 - Clear separation between legacy reference prototypes and production codebase.
+

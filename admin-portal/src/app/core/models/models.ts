@@ -83,3 +83,4 @@ export interface VerificationCallback {
   outcome_notes?: string;
   completed_at?: string;
 }
+

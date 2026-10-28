@@ -183,3 +183,4 @@ export class GovernanceComponent implements OnInit {
     return Object.entries(this.glossary()).map(([key, value]) => ({ key, value }));
   }
 }
+

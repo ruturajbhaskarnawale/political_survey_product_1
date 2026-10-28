@@ -206,3 +206,4 @@ export class DashboardComponent implements OnInit {
     return Object.entries(s.booth_stats).map(([booth, stats]) => ({ booth, stats }));
   }
 }
+

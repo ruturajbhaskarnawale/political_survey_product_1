@@ -17,6 +17,8 @@ void main() {
         confidence: 0.55,
         reviewStatus: 'needs_review',
         surveyorId: 'surveyor-12',
+        fraudLevel: 'high',
+        fraudReasons: ['MOCK_GPS_DETECTED'],
       ),
     ];
 
@@ -37,10 +39,11 @@ void main() {
       ),
     );
 
-    // Verify queue displays low-confidence item
+    // Verify queue displays low-confidence item and fraud level badge
     expect(find.text('Supervisor Review Queue (1)'), findsOneWidget);
     expect(find.text('Potholes on main avenue'), findsOneWidget);
     expect(find.text('55%'), findsOneWidget);
+    expect(find.text('FRAUD RISK: HIGH'), findsOneWidget);
 
     // Tap review button
     await tester.tap(find.text('Review'));

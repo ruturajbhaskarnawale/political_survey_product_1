@@ -41,3 +41,4 @@ Milestone M2 requires building the client-side capture engine and offline state 
     - Consent withdrawal permitted from any state.
     - Airplane-mode simulation test: records offline, simulates network drop, restarts, and processes without duplicate creation.
 - Code analysis (`flutter analyze`) reports **No issues found!**
+

@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 
 from app.core.config import settings
 from app.core.database import engine, Base
-from app.api import auth, campaigns, surveys
+from app.api import auth, campaigns, surveys, pipeline_routes
 
 logging.basicConfig(level=getattr(logging, settings.LOG_LEVEL.upper(), logging.INFO))
 logger = logging.getLogger("field_survey_backend")
@@ -42,6 +42,7 @@ app.add_middleware(
 app.include_router(auth.router, prefix="/api/v1")
 app.include_router(campaigns.router, prefix="/api/v1")
 app.include_router(surveys.router, prefix="/api/v1")
+app.include_router(pipeline_routes.router, prefix="/api/v1")
 
 @app.get("/health", tags=["Health"])
 async def health_check():

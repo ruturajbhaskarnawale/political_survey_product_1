@@ -127,7 +127,8 @@ class Transcript(Base):
     language = Column(String(16), nullable=False)
     original_text = Column(Text, nullable=False)
     translated_text = Column(Text, nullable=True)
-    segments = Column(JSON, nullable=False) # list of [{"start_ms": int, "end_ms": int, "text": str}]
+    redacted_text = Column(Text, nullable=True)
+    segments = Column(JSON, nullable=False) # list of [{"start_ms": int, "end_ms": int, "text": str, "speaker": str}]
     model_name = Column(String(64), nullable=False)
     model_version = Column(String(32), nullable=False)
     created_at = Column(DateTime(timezone=True), default=utc_now, nullable=False)
@@ -209,5 +210,19 @@ class RetentionPolicy(Base):
     transcript_days = Column(Integer, default=180, nullable=False)
     auto_delete_enabled = Column(Boolean, default=True, nullable=False)
     last_run_at = Column(DateTime(timezone=True), nullable=True)
+    created_at = Column(DateTime(timezone=True), default=utc_now, nullable=False)
+
+class VerificationCallback(Base):
+    __tablename__ = "verification_callbacks"
+    
+    callback_id = Column(String(64), primary_key=True)
+    tenant_id = Column(String(64), ForeignKey("tenants.tenant_id"), nullable=False, index=True)
+    survey_id = Column(String(64), ForeignKey("surveys.survey_id"), nullable=False, index=True)
+    assigned_supervisor_id = Column(String(64), ForeignKey("users.user_id"), nullable=True, index=True)
+    contact_phone = Column(String(32), nullable=True)
+    status = Column(String(32), default="pending", nullable=False) # 'pending', 'confirmed', 'disputed_ghost', 'wrong_person', 'unreachable'
+    outcome_notes = Column(Text, nullable=True)
+    sampling_reason = Column(String(64), nullable=False) # 'random_sample', 'high_fraud_oversample', 'supervisor_flag'
+    completed_at = Column(DateTime(timezone=True), nullable=True)
     created_at = Column(DateTime(timezone=True), default=utc_now, nullable=False)
 

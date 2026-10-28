@@ -115,3 +115,4 @@ async def test_automated_retention_purge_job(client, db_session):
     stmt = select(AudioObject).where(AudioObject.audio_id == "audio-exp-001")
     res_check = await db_session.execute(stmt)
     assert res_check.scalars().first() is None
+

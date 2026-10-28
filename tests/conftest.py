@@ -37,9 +37,17 @@ async def db_session():
             user_id="user-supervisor-a",
             tenant_id="tenant-alpha",
             email="supervisor@alpha.com",
-            hashed_password=hash_password("Password123!"),
+            hashed_password=hash_password("Password123!"), # pragma: allowlist secret
             full_name="Alpha Supervisor",
             role=UserRole.SUPERVISOR
+        )
+        user_admin_a = User(
+            user_id="user-admin-a",
+            tenant_id="tenant-alpha",
+            email="admin@alpha.com",
+            hashed_password=hash_password("Password123!"), # pragma: allowlist secret
+            full_name="Alpha Admin",
+            role=UserRole.ADMIN
         )
         campaign_a = Campaign(
             campaign_id="camp-alpha-1",
@@ -63,7 +71,7 @@ async def db_session():
             name="Beta Election Poll"
         )
 
-        session.add_all([tenant_a, user_surveyor_a, user_supervisor_a, campaign_a,
+        session.add_all([tenant_a, user_surveyor_a, user_supervisor_a, user_admin_a, campaign_a,
                          tenant_b, user_surveyor_b, campaign_b])
         await session.commit()
         yield session

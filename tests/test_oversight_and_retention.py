@@ -93,20 +93,6 @@ async def test_automated_retention_purge_job(client, db_session):
 
     # Trigger admin purge job
     admin_headers = auth_header("user-admin-a", "tenant-alpha", "admin", "admin@alpha.com")
-    # First seed admin user in db
-    from app.models.entities import User, UserRole
-    from app.core.security import hash_password
-    admin_user = User(
-        user_id="user-admin-a",
-        tenant_id="tenant-alpha",
-        email="admin@alpha.com",
-        hashed_password=hash_password("Password123!"),
-        full_name="Alpha Admin",
-        role=UserRole.ADMIN
-    )
-    db_session.add(admin_user)
-    await db_session.commit()
-
     res_purge = await client.post("/api/v1/oversight/retention/run-purge", headers=admin_headers)
     assert res_purge.status_code == 200
     assert res_purge.json()["purged_audio_records"] >= 1

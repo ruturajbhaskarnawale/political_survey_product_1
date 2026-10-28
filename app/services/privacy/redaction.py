@@ -79,3 +79,4 @@ class RedactionEngine:
             seg_copy["text"] = redacted_seg_text
             redacted_segments.append(seg_copy)
         return redacted_segments
+

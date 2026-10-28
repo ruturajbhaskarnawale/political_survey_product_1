@@ -131,3 +131,4 @@ class ReviewCorrectionCreate(BaseModel):
 # Withdrawal Request
 class WithdrawalRequest(BaseModel):
     reason: Optional[str] = "Respondent exercised right to withdraw consent"
+

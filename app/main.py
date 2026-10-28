@@ -51,3 +51,4 @@ async def health_check():
         "database": "connected",
         "storage_backend": settings.STORAGE_BACKEND
     }
+

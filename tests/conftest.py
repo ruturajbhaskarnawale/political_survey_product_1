@@ -90,3 +90,4 @@ def auth_header(user_id: str, tenant_id: str, role: str, email: str) -> dict:
         "email": email
     })
     return {"Authorization": f"Bearer {token}"}
+

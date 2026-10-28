@@ -62,3 +62,4 @@ class LocalDiskStorageService(StorageService):
 def get_storage_service() -> StorageService:
     # Pluggable backend: Local disk or S3/MinIO
     return LocalDiskStorageService()
+

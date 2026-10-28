@@ -93,3 +93,4 @@ async def refresh_token(req: RefreshTokenRequest, db: AsyncSession = Depends(get
         )
     except Exception:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid or expired refresh token")
+

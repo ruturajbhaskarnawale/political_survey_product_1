@@ -1,0 +1,53 @@
+# Environments & Python
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Secrets & Configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+*.jks
+
+# Audio files & Large binaries (>25MB)
+response.wav
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.opus
+!test_assets/survey.wav
+!test_assets/recorded.wav
+
+# Flutter & Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+*.lock
+android/.gradle/
+android/app/build/
+ios/Pods/
+ios/.symlinks/
+.idea/
+*.iml
+*.iws
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
+
+# Docker / DB data volumes
+data/
+minio_data/
+postgres_data/

@@ -35,3 +35,4 @@ Milestone M3 delivers the core intellectual property of the product:
 - Backend tests (`test_ai_pipeline.py`): 10/10 tests passing end-to-end.
 - Mobile tests (`evidence_clip_playback_test.dart`): Verified click-to-play clip offset triggers in Flutter.
 - Benchmark results: Average WER 0.00 across reference samples; median latency 307 ms.
+

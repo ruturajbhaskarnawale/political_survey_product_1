@@ -49,3 +49,4 @@ void main() {
     expect(find.textContaining('Playing clip [0.0s - 3.5s]'), findsOneWidget);
   });
 }
+

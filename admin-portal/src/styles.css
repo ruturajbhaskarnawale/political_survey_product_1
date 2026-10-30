@@ -1,1 +1,431 @@
-/* You can add global styles to this file, and also import other style files */
+@import './styles/tokens.css';
+
+/* Base Reset & Accessible Typography */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #080e1a url('/bg.jpg') center center / cover no-repeat fixed;
+  color: var(--text-primary);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Vernacular Typography Styling */
+[lang="mr"], [lang="hi"] {
+  font-family: "Noto Sans Devanagari", -apple-system, sans-serif;
+  font-weight: 500;
+}
+
+/* Accessible Focus Indicators */
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* Screen reader only utility class */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* =========================================================
+   GLOBAL CARD & TABLE RADIUS, BORDER, ELEVATION & ANIMATIONS
+   ========================================================= */
+
+/* All Cards across all modules */
+.card,
+.table-card,
+.table-container,
+.filter-card,
+.filter-panel,
+.kpi-card,
+.risk-card,
+.anomaly-card,
+.stage-card,
+.format-card,
+.manifest-card,
+.verifier-card,
+.info-card,
+.campaign-card,
+.cluster-block,
+.cluster-card,
+.gps-alert-card,
+.notice-card,
+.settings-card,
+.stat-card,
+.empty-card,
+.model-control-card,
+.content-panel,
+.queue-panel,
+.warnings-card,
+.formula-card,
+.evidence-drawer {
+  background: var(--surface-card) !important;
+  border: 1px solid var(--surface-border) !important;
+  border-radius: var(--radius-card, 16px) !important;
+  box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.2), 0 2px 4px -2px rgba(0, 0, 0, 0.1) !important;
+  transition: transform var(--motion-base) var(--motion-ease),
+              box-shadow var(--motion-base) var(--motion-ease),
+              border-color var(--motion-fast) ease !important;
+}
+
+/* Hover elevation & animation for interactive cards */
+.card:hover,
+.kpi-card:hover,
+.risk-card:hover,
+.anomaly-card:hover,
+.stage-card:hover,
+.format-card:hover,
+.campaign-card:hover,
+.cluster-block:hover,
+.gps-alert-card:hover,
+.stat-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary) !important;
+  box-shadow: 0 12px 24px -4px rgba(0, 0, 0, 0.35), 0 4px 8px -2px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Click / Active tactile press feedback */
+.card:active,
+.kpi-card:active,
+.risk-card:active,
+.anomaly-card:active,
+.stage-card:active,
+.format-card:active,
+.campaign-card:active,
+.cluster-block:active,
+.stat-card:active {
+  transform: translateY(0px) scale(0.993);
+}
+
+/* All Data Tables & Tables */
+.table-card,
+.table-container {
+  overflow: hidden !important;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+table thead th {
+  background: var(--surface-subtle) !important;
+  color: var(--text-secondary) !important;
+  font-weight: 700 !important;
+  border-bottom: 2px solid var(--surface-border) !important;
+  padding: var(--table-cell-padding) !important;
+  letter-spacing: 0.02em;
+}
+
+table tbody tr {
+  border-bottom: 1px solid var(--surface-border);
+  transition: background var(--motion-fast) ease, transform 0.1s ease !important;
+}
+
+table tbody tr:hover {
+  background: rgba(94, 234, 212, 0.08) !important;
+  cursor: pointer;
+}
+
+table tbody tr:active {
+  transform: scale(0.998);
+}
+
+/* Interactive Buttons global smooth animations and radius */
+button,
+.btn-primary,
+.btn-secondary,
+.btn-inspect,
+.btn-refresh,
+.btn-sample,
+.btn-download,
+.btn-action-primary,
+.btn-action-danger,
+.btn-action-ghost,
+.btn-review,
+.btn-flag,
+.btn-clear,
+.btn-purge,
+.btn-proof,
+.btn-toggle-view,
+.btn-terminate {
+  border-radius: var(--radius-control, 8px) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  line-height: 1.2 !important;
+  transition: all var(--motion-fast) var(--motion-ease) !important;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled),
+.btn-primary:hover:not(:disabled),
+.btn-secondary:hover:not(:disabled),
+.btn-inspect:hover:not(:disabled),
+.btn-refresh:hover:not(:disabled),
+.btn-sample:hover:not(:disabled),
+.btn-download:hover:not(:disabled),
+.btn-action-primary:hover:not(:disabled),
+.btn-action-danger:hover:not(:disabled),
+.btn-action-ghost:hover:not(:disabled),
+.btn-review:hover:not(:disabled),
+.btn-flag:hover:not(:disabled),
+.btn-clear:hover:not(:disabled),
+.btn-purge:hover:not(:disabled),
+.btn-proof:hover:not(:disabled),
+.btn-toggle-view:hover:not(:disabled),
+.btn-terminate:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25) !important;
+}
+
+button:active:not(:disabled),
+.btn-primary:active:not(:disabled),
+.btn-secondary:active:not(:disabled),
+.btn-inspect:active:not(:disabled),
+.btn-refresh:active:not(:disabled),
+.btn-sample:active:not(:disabled),
+.btn-download:active:not(:disabled),
+.btn-action-primary:active:not(:disabled),
+.btn-action-danger:active:not(:disabled),
+.btn-action-ghost:active:not(:disabled),
+.btn-review:active:not(:disabled),
+.btn-flag:active:not(:disabled),
+.btn-clear:active:not(:disabled),
+.btn-purge:active:not(:disabled),
+.btn-proof:active:not(:disabled),
+.btn-toggle-view:active:not(:disabled),
+.btn-terminate:active:not(:disabled) {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* Clean Inspect button high-contrast styling */
+.btn-inspect {
+  background: var(--surface-subtle) !important;
+  color: var(--brand-primary) !important;
+  border: 1px solid var(--brand-primary) !important;
+  font-weight: 700 !important;
+  padding: 6px 12px !important;
+}
+
+.btn-inspect:hover {
+  background: var(--brand-primary) !important;
+  color: var(--text-inverse) !important;
+}
+
+/* Ensure icons inside buttons & badges are vertically centered */
+button app-icon,
+.btn-secondary app-icon,
+.btn-primary app-icon,
+.badge-mock app-icon,
+.status-pill app-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================================================
+   STANDARDIZED PAGE PADDING ACROSS ALL CONSOLE DASHBOARDS
+   ========================================================= */
+.dashboard-container,
+.survey-explorer-page,
+.review-page,
+.fraud-center-page,
+.callbacks-page,
+.surveyors-page,
+.quality-center-page,
+.methodology-page,
+.export-page,
+.gov-page,
+.consent-center-page,
+.audit-log-page,
+.campaigns-page,
+.health-page,
+.settings-page {
+  padding: var(--space-6, 24px) !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* =========================================================
+   PAGE & CARD CASCADING ENTRANCE ANIMATIONS (ALL MODULES)
+   ========================================================= */
+@keyframes cardCascadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes barDrawIn {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  100% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@keyframes drawerSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Page Headers smooth entrance */
+.page-header,
+.header-row {
+  animation: cardCascadeIn 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 20ms;
+}
+
+/* Filters, Controls & Sub-nav Strips */
+.filter-card,
+.filter-panel,
+.controls-card,
+.kpi-grid,
+.risk-overview-row,
+.tab-strip {
+  animation: cardCascadeIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 80ms;
+}
+
+/* Tables, Data Cards & Content Panels */
+.table-container,
+.table-card,
+.content-panel,
+.queue-panel,
+.wer-bars-panel,
+.quota-card,
+.overview-grid {
+  animation: cardCascadeIn 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 140ms;
+}
+
+/* Staggered Cards inside grids and feeds (Anomalies, KPIs, Formats, Campaigns) */
+.anomaly-card:nth-child(1),
+.risk-card:nth-child(1),
+.format-card:nth-child(1),
+.campaign-card:nth-child(1),
+.stat-card:nth-child(1) {
+  animation: cardCascadeIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 60ms;
+}
+
+.anomaly-card:nth-child(2),
+.risk-card:nth-child(2),
+.format-card:nth-child(2),
+.campaign-card:nth-child(2),
+.stat-card:nth-child(2) {
+  animation: cardCascadeIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 110ms;
+}
+
+.anomaly-card:nth-child(3),
+.risk-card:nth-child(3),
+.format-card:nth-child(3),
+.campaign-card:nth-child(3),
+.stat-card:nth-child(3) {
+  animation: cardCascadeIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 160ms;
+}
+
+.anomaly-card:nth-child(4),
+.risk-card:nth-child(4),
+.format-card:nth-child(4),
+.campaign-card:nth-child(4),
+.stat-card:nth-child(4) {
+  animation: cardCascadeIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 210ms;
+}
+
+/* Slide-over Drawers (Evidence Detail, Review Inspector) */
+.evidence-drawer,
+.drawer-content,
+.drawer-panel {
+  animation: drawerSlideIn 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Animated Progress Bars and Metric Meters */
+.meter-fill,
+.progress-fill,
+.wer-bar-fill,
+.bar-fill {
+  animation: barDrawIn 750ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: width 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Interactive Tabs & Segmented Switchers */
+.tab-btn,
+.segment-btn,
+.pill-tab {
+  transition: all 220ms cubic-bezier(0.34, 1.25, 0.64, 1) !important;
+}
+
+.tab-btn:hover:not(.active),
+.segment-btn:hover:not(.active) {
+  transform: translateY(-1px);
+}
+
+.tab-btn.active,
+.segment-btn.active {
+  transform: scale(1.02);
+}
+
+/* Accessible reduced motion override */
+@media (prefers-reduced-motion: reduce) {
+  .page-header,
+  .header-row,
+  .filter-card,
+  .filter-panel,
+  .table-container,
+  .table-card,
+  .anomaly-card,
+  .kpi-card,
+  .risk-card,
+  .evidence-drawer,
+  .drawer-content,
+  .meter-fill,
+  .wer-bar-fill,
+  .tab-btn,
+  .segment-btn {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "name": "english_aadhaar_phone_email_voter",
+    "input": "My Aadhaar is 2345 6789 0123 and phone is +91 98765 43210. Contact me at john.doe@example.com with voter ID ABC1234567. My name is Mr. John Doe.",
+    "expected_redacted": "My Aadhaar is [REDACTED_AADHAAR] and phone is [REDACTED_PHONE]. Contact me at [REDACTED_EMAIL] with voter ID [REDACTED_VOTER_ID]. My name is Mr. [REDACTED_NAME].",
+    "log": [
+      {
+        "type": "phone",
+        "matched": "+91 98765 43210"
+      },
+      {
+        "type": "aadhaar",
+        "matched": "2345 6789 0123"
+      },
+      {
+        "type": "voter_id",
+        "matched": "ABC1234567"
+      },
+      {
+        "type": "email",
+        "matched": "john.doe@example.com"
+      },
+      {
+        "type": "name",
+        "matched": "John Doe"
+      }
+    ]
+  },
+  {
+    "name": "hindi_aadhaar_phone_name",
+    "input": "\u092e\u0947\u0930\u093e \u0906\u0927\u093e\u0930 9876-5432-1098 \u0906\u0939\u0947 \u0906\u0923\u093f \u092b\u094b\u0928 \u0928\u0902\u092c\u0930 91234 56789 \u0906\u0939\u0947. \u092e\u0940 \u0936\u094d\u0930\u0940 \u0930\u092e\u0947\u0936 \u092a\u093e\u091f\u0940\u0932 \u092c\u094b\u0932\u0924\u094b\u092f.",
+    "expected_redacted": "\u092e\u0947\u0930\u093e \u0906\u0927\u093e\u0930 [REDACTED_AADHAAR] \u0906\u0939\u0947 \u0906\u0923\u093f \u092b\u094b\u0928 \u0928\u0902\u092c\u0930 [REDACTED_PHONE] \u0906\u0939\u0947. \u092e\u0940 \u0936\u094d\u0930\u0940 \u0930\u092e\u0947\u0936 \u092a\u093e\u091f\u0940\u0932 \u092c\u094b\u0932\u0924\u094b\u092f.",
+    "log": [
+      {
+        "type": "phone",
+        "matched": "91234 56789"
+      },
+      {
+        "type": "aadhaar",
+        "matched": "9876-5432-1098"
+      }
+    ]
+  },
+  {
+    "name": "marathi_voter_phone",
+    "input": "\u092e\u093e\u091d\u0947 \u092e\u0924\u0926\u093e\u0930 \u0913\u0933\u0916\u092a\u0924\u094d\u0930 XYZ7654321 \u0906\u0923\u093f \u092e\u094b\u092c\u093e\u0908\u0932 +91-9876543210 \u0906\u0939\u0947.",
+    "expected_redacted": "\u092e\u093e\u091d\u0947 \u092e\u0924\u0926\u093e\u0930 \u0913\u0933\u0916\u092a\u0924\u094d\u0930 [REDACTED_VOTER_ID] \u0906\u0923\u093f \u092e\u094b\u092c\u093e\u0908\u0932 [REDACTED_PHONE] \u0906\u0939\u0947.",
+    "log": [
+      {
+        "type": "phone",
+        "matched": "+91-9876543210"
+      },
+      {
+        "type": "voter_id",
+        "matched": "XYZ7654321"
+      }
+    ]
+  }
+]

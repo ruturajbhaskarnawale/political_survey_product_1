@@ -7,7 +7,7 @@ from app.core.database import get_db
 from app.core.dependencies import get_current_user_context, CurrentUserContext
 from app.models.entities import Survey, Transcript, Classification, AudioObject, SurveyState
 from app.services.storage import get_storage_service, StorageService
-from app.services.ai.adapters import OpenAISpeechProvider, OpenAIClassifierProvider
+from app.services.ai.adapters import OpenAISpeechProvider, OpenAIClassifierProvider, get_classifier_provider
 from app.services.ai.pipeline import process_survey_pipeline
 
 router = APIRouter(prefix="/surveys", tags=["AI Pipeline & Results"])
@@ -23,7 +23,7 @@ async def trigger_survey_processing(
     Trigger AI transcription and evidence-linking pipeline asynchronously (F1, F3, F4).
     """
     speech_provider = OpenAISpeechProvider()
-    classifier_provider = OpenAIClassifierProvider()
+    classifier_provider = get_classifier_provider()
 
     success = await process_survey_pipeline(
         survey_id=survey_id,

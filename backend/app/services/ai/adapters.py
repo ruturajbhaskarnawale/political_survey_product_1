@@ -1,4 +1,5 @@
 import json
+import logging
 import re
 from typing import List, Optional
 from openai import AsyncOpenAI
@@ -9,6 +10,8 @@ from app.services.ai.interfaces import (
     TranscriptionResult, TranscriptSegment, ClassifiedSegment
 )
 from app.core.config import settings
+
+logger = logging.getLogger(__name__)
 
 PROMPT_VERSION = "v2.1"
 
@@ -106,10 +109,43 @@ class OpenAISpeechProvider(SpeechProvider):
             )
 
 class OpenAIClassifierProvider(ClassifierProvider):
-    def __init__(self, api_key: Optional[str] = settings.OPENAI_API_KEY, model: str = settings.CLASSIFIER_MODEL):
-        self.api_key = api_key
-        self.model = model
-        self.client = AsyncOpenAI(api_key=api_key) if (api_key and not api_key.startswith("mock") and settings.ENVIRONMENT != "testing") else None
+    """
+    Classifier Provider supporting OpenAI and OpenAI-compatible endpoints (including NVIDIA NIM).
+    Includes automatic multi-model fallback chain across premier models.
+    """
+    def __init__(
+        self,
+        api_key: Optional[str] = None,
+        model: Optional[str] = None,
+        base_url: Optional[str] = None,
+        fallback_models: Optional[List[str]] = None
+    ):
+        # Auto-detect whether NVIDIA NIM or OpenAI should be configured
+        use_nvidia = (
+            settings.AI_PROVIDER == "nvidia"
+            or (settings.NVIDIA_API_KEY and not settings.OPENAI_API_KEY)
+        )
+        if use_nvidia and settings.NVIDIA_API_KEY:
+            self.api_key = api_key or settings.NVIDIA_API_KEY
+            self.base_url = base_url or settings.NVIDIA_BASE_URL
+            self.model = model or settings.CLASSIFIER_MODEL
+        else:
+            self.api_key = api_key or settings.OPENAI_API_KEY
+            self.base_url = base_url or settings.OPENAI_BASE_URL
+            self.model = model or settings.CLASSIFIER_MODEL
+
+        # Configure fallback models chain
+        if fallback_models is not None:
+            self.fallback_models = fallback_models
+        else:
+            raw_fallbacks = getattr(settings, "FALLBACK_MODELS", "") or ""
+            self.fallback_models = [m.strip() for m in raw_fallbacks.split(",") if m.strip()]
+
+        self.client = (
+            AsyncOpenAI(api_key=self.api_key, base_url=self.base_url)
+            if (self.api_key and not self.api_key.startswith("mock") and settings.ENVIRONMENT != "testing")
+            else None
+        )
 
     async def classify_segments(
         self,
@@ -122,47 +158,61 @@ class OpenAIClassifierProvider(ClassifierProvider):
             # Deterministic heuristic classifier (and test mock)
             return self._fallback_classifier(transcript)
 
+        # Build candidate models: primary model first, followed by fallbacks (deduped)
+        candidate_models = [self.model] + [m for m in self.fallback_models if m != self.model]
+
         # Process each timestamped segment
         for seg in transcript.segments:
-            try:
-                prompt_content = f"<<TRANSCRIPT>>\n{seg.text}\n<<TRANSCRIPT>>"
-                response = await self.client.chat.completions.create(
-                    model=self.model,
-                    messages=[
-                        {"role": "system", "content": CLASSIFIER_SYSTEM_PROMPT},
-                        {"role": "user", "content": prompt_content}
-                    ],
-                    temperature=0.0
-                )
-                raw_text = response.choices[0].message.content.strip()
-                if raw_text.startswith("```"):
-                    raw_text = raw_text.replace("```json", "").replace("```", "").strip()
+            classified = None
+            prompt_content = f"<<TRANSCRIPT>>\n{seg.text}\n<<TRANSCRIPT>>"
 
-                parsed = json.loads(raw_text)
-                if isinstance(parsed, list) and len(parsed) > 0:
-                    item = parsed[0]
-                    ev_text = item.get("evidence_text", seg.text)
-                    # Defense: ensure evidence_text is an exact substring of transcript
-                    if ev_text not in seg.text:
-                        ev_text = seg.text
+            for candidate in candidate_models:
+                try:
+                    response = await self.client.chat.completions.create(
+                        model=candidate,
+                        messages=[
+                            {"role": "system", "content": CLASSIFIER_SYSTEM_PROMPT},
+                            {"role": "user", "content": prompt_content}
+                        ],
+                        temperature=0.0
+                    )
+                    raw_text = response.choices[0].message.content.strip()
+                    if raw_text.startswith("```"):
+                        raw_text = raw_text.replace("```json", "").replace("```", "").strip()
 
-                    results.append(ClassifiedSegment(
-                        relevance=item.get("relevance", "uncertain"),
-                        sentiment=item.get("sentiment", "neutral"),
-                        topic=item.get("topic", "General Governance"),
-                        evidence_text=ev_text,
-                        start_ms=seg.start_ms,
-                        end_ms=seg.end_ms,
-                        confidence=float(item.get("confidence", 0.85)),
-                        model_version=self.model,
-                        prompt_version=PROMPT_VERSION,
-                        is_fallback=False
-                    ))
-                else:
-                    results.append(self._fallback_for_segment(seg))
-            except Exception:
+                    parsed = json.loads(raw_text)
+                    if isinstance(parsed, list) and len(parsed) > 0:
+                        item = parsed[0]
+                        ev_text = item.get("evidence_text", seg.text)
+                        # Defense: ensure evidence_text is an exact substring of transcript
+                        if ev_text not in seg.text:
+                            ev_text = seg.text
+
+                        classified = ClassifiedSegment(
+                            relevance=item.get("relevance", "uncertain"),
+                            sentiment=item.get("sentiment", "neutral"),
+                            topic=item.get("topic", "General Governance"),
+                            evidence_text=ev_text,
+                            start_ms=seg.start_ms,
+                            end_ms=seg.end_ms,
+                            confidence=float(item.get("confidence", 0.85)),
+                            model_version=candidate,
+                            prompt_version=PROMPT_VERSION,
+                            is_fallback=(candidate != self.model)
+                        )
+                        break
+                except Exception as ex:
+                    logger.warning(
+                        "Classification attempt with model '%s' failed: %s. Trying fallback model...",
+                        candidate,
+                        ex
+                    )
+
+            if not classified:
                 # Route to deterministic fallback labeled low confidence
-                results.append(self._fallback_for_segment(seg))
+                classified = self._fallback_for_segment(seg)
+
+            results.append(classified)
 
         return results
 
@@ -195,3 +245,30 @@ class OpenAIClassifierProvider(ClassifierProvider):
             prompt_version=PROMPT_VERSION,
             is_fallback=True
         )
+
+
+class NVIDIAClassifierProvider(OpenAIClassifierProvider):
+    """
+    NVIDIA NIM Classifier Provider using NVIDIA API endpoints.
+    Direct drop-in for OpenAIClassifierProvider pointing to https://integrate.api.nvidia.com/v1.
+    """
+    def __init__(
+        self,
+        api_key: Optional[str] = None,
+        model: Optional[str] = None,
+        base_url: Optional[str] = None,
+        fallback_models: Optional[List[str]] = None
+    ):
+        super().__init__(
+            api_key=api_key or settings.NVIDIA_API_KEY,
+            model=model or settings.CLASSIFIER_MODEL,
+            base_url=base_url or settings.NVIDIA_BASE_URL,
+            fallback_models=fallback_models
+        )
+
+
+def get_classifier_provider() -> ClassifierProvider:
+    """Factory function returning active classifier provider based on environment config."""
+    if settings.AI_PROVIDER == "nvidia" or settings.NVIDIA_API_KEY:
+        return NVIDIAClassifierProvider()
+    return OpenAIClassifierProvider()

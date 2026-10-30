@@ -1,0 +1,31 @@
+{
+  "signals": {
+    "MOCK_GPS_DETECTED": {
+      "weight": 1.0,
+      "threshold": "is_mock == True",
+      "score_trigger": "high"
+    },
+    "DUPLICATE_AUDIO_HASH": {
+      "weight": 1.0,
+      "threshold": "audio_sha256 in existing_hashes",
+      "score_trigger": "high"
+    },
+    "GPS_ACCURACY_DEGRADED": {
+      "weight": 0.35,
+      "threshold": "accuracy_m > 50.0"
+    },
+    "SPEED_ANOMALY": {
+      "weight": 0.8,
+      "threshold": "calculated_speed_kmh > 120.0"
+    },
+    "TIMESTAMP_DRIFT": {
+      "weight": 0.5,
+      "threshold": "abs(recorded_at - uploaded_at) > 86400s (24h)"
+    }
+  },
+  "score_levels": {
+    "high": "composite_score >= 0.70 or any fatal signal (MOCK_GPS, DUPLICATE_AUDIO)",
+    "medium": "0.35 <= composite_score < 0.70",
+    "low": "composite_score < 0.35"
+  }
+}

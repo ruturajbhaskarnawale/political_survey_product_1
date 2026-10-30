@@ -1,0 +1,32 @@
+<svg width="240" height="64" viewBox="0 0 240 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="janswarLeftWing" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <linearGradient id="janswarRightWing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <linearGradient id="janswarDot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#0369A1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Emblem Icon -->
+  <g transform="translate(6, 10)">
+    <!-- Central Head/Focal Circle -->
+    <circle cx="22" cy="11" r="5" fill="url(#janswarDot)" />
+    <!-- Left Wing (Cyan Acoustic Wave) -->
+    <path d="M21 19C12 19 7 25 6 34C12 33 18 29 21 23Z" fill="url(#janswarLeftWing)" />
+    <!-- Right Wing (Royal Blue Acoustic Wave) -->
+    <path d="M23 19C32 19 37 25 38 34C32 33 26 29 23 23Z" fill="url(#janswarRightWing)" />
+    <!-- Center Torso Union -->
+    <path d="M20.5 24C21.5 30 22.5 30 23.5 24Z" fill="#0284C7" opacity="0.85" />
+  </g>
+
+  <!-- Wordmark -->
+  <text x="64" y="34" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="25" font-weight="800" fill="#0F172A" letter-spacing="-0.5">JanSwar</text>
+  <text x="64" y="47" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="700" fill="#64748B" letter-spacing="1.4">CIVIC INTELLIGENCE PLATFORM</text>
+</svg>

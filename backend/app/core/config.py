@@ -6,8 +6,8 @@ class Settings(BaseSettings):
     ENVIRONMENT: str = "development"
     LOG_LEVEL: str = "INFO"
     
-    # Database
-    DATABASE_URL: str = "sqlite+aiosqlite:///./field_survey_dev.db"
+    # Database (PostgreSQL via asyncpg default; overridable via .env)
+    DATABASE_URL: str = "postgresql+asyncpg://survey_admin:dev_secret_pw_change_me@localhost:5432/field_survey_db"
     
     # JWT & Auth
     JWT_SECRET_KEY: str = "dev_insecure_secret_key_must_be_changed_in_prod_64_bytes_len_12345678"
@@ -25,9 +25,14 @@ class Settings(BaseSettings):
     S3_REGION: str = "ap-south-1"
     
     # AI Services (Server-Side Only)
+    AI_PROVIDER: str = "nvidia"  # 'nvidia' or 'openai'
+    NVIDIA_API_KEY: Optional[str] = None
+    NVIDIA_BASE_URL: str = "https://integrate.api.nvidia.com/v1"
     OPENAI_API_KEY: Optional[str] = None
+    OPENAI_BASE_URL: Optional[str] = None
     WHISPER_MODEL: str = "whisper-1"
-    CLASSIFIER_MODEL: str = "gpt-4o-mini"
+    CLASSIFIER_MODEL: str = "meta/llama-3.2-11b-vision-instruct"
+    FALLBACK_MODELS: str = "nvidia/nemotron-3.5-bolt-e4b,nvidia/llama-3.1-nemotron-70b-instruct"
     
     # DPDP & Governance
     DPDP_DPO_NAME: str = "Data Protection Officer"

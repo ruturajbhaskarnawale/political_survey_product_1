@@ -1,0 +1,1492 @@
+{
+  "tenants": {
+    "columns": [
+      {
+        "name": "tenant_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": true,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP WITH TIME ZONE",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function utc_now at 0x000001F7D58994E0>",
+        "foreign_keys": []
+      },
+      {
+        "name": "is_active",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "primary_key": false,
+        "default": "True",
+        "foreign_keys": []
+      }
+    ],
+    "indexes": [],
+    "unique_constraints": []
+  },
+  "campaigns": {
+    "columns": [
+      {
+        "name": "campaign_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": true,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "tenant_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "tenants.tenant_id"
+        ]
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "target_area",
+        "type": "VARCHAR(255)",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "survey_template",
+        "type": "JSONB",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "taxonomy_version",
+        "type": "VARCHAR(32)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "v1.0",
+        "foreign_keys": []
+      },
+      {
+        "name": "custom_taxonomy",
+        "type": "JSONB",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "glossary",
+        "type": "JSONB",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "quotas",
+        "type": "JSONB",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "blackout_start",
+        "type": "TIMESTAMP WITH TIME ZONE",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "blackout_end",
+        "type": "TIMESTAMP WITH TIME ZONE",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP WITH TIME ZONE",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function utc_now at 0x000001F7D58B8FE0>",
+        "foreign_keys": []
+      },
+      {
+        "name": "is_active",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "primary_key": false,
+        "default": "True",
+        "foreign_keys": []
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_campaigns_tenant_id",
+        "columns": [
+          "tenant_id"
+        ],
+        "unique": false
+      }
+    ],
+    "unique_constraints": []
+  },
+  "retention_policies": {
+    "columns": [
+      {
+        "name": "policy_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": true,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "tenant_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "tenants.tenant_id"
+        ]
+      },
+      {
+        "name": "campaign_id",
+        "type": "VARCHAR(64)",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "audio_days",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "default": "30",
+        "foreign_keys": []
+      },
+      {
+        "name": "transcript_days",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "default": "180",
+        "foreign_keys": []
+      },
+      {
+        "name": "auto_delete_enabled",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "primary_key": false,
+        "default": "True",
+        "foreign_keys": []
+      },
+      {
+        "name": "last_run_at",
+        "type": "TIMESTAMP WITH TIME ZONE",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP WITH TIME ZONE",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function utc_now at 0x000001F7D597B9C0>",
+        "foreign_keys": []
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_retention_policies_tenant_id",
+        "columns": [
+          "tenant_id"
+        ],
+        "unique": true
+      }
+    ],
+    "unique_constraints": []
+  },
+  "users": {
+    "columns": [
+      {
+        "name": "user_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": true,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "tenant_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "tenants.tenant_id"
+        ]
+      },
+      {
+        "name": "email",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "hashed_password",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "full_name",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "role",
+        "type": "user_role",
+        "nullable": false,
+        "primary_key": false,
+        "default": "UserRole.SURVEYOR",
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP WITH TIME ZONE",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function utc_now at 0x000001F7D589B7E0>",
+        "foreign_keys": []
+      },
+      {
+        "name": "is_active",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "primary_key": false,
+        "default": "True",
+        "foreign_keys": []
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_users_tenant_id",
+        "columns": [
+          "tenant_id"
+        ],
+        "unique": false
+      }
+    ],
+    "unique_constraints": [
+      {
+        "name": "uq_tenant_email",
+        "columns": [
+          "tenant_id",
+          "email"
+        ]
+      }
+    ]
+  },
+  "access_logs": {
+    "columns": [
+      {
+        "name": "log_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": true,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "tenant_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "tenants.tenant_id"
+        ]
+      },
+      {
+        "name": "user_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "users.user_id"
+        ]
+      },
+      {
+        "name": "resource_type",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "resource_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "action",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "reason",
+        "type": "VARCHAR(255)",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "ip_address",
+        "type": "VARCHAR(64)",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP WITH TIME ZONE",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function utc_now at 0x000001F7D597A480>",
+        "foreign_keys": []
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_access_logs_tenant_id",
+        "columns": [
+          "tenant_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_access_logs_user_id",
+        "columns": [
+          "user_id"
+        ],
+        "unique": false
+      }
+    ],
+    "unique_constraints": []
+  },
+  "surveys": {
+    "columns": [
+      {
+        "name": "survey_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": true,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "tenant_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "tenants.tenant_id"
+        ]
+      },
+      {
+        "name": "campaign_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "campaigns.campaign_id"
+        ]
+      },
+      {
+        "name": "surveyor_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "users.user_id"
+        ]
+      },
+      {
+        "name": "state",
+        "type": "survey_state",
+        "nullable": false,
+        "primary_key": false,
+        "default": "SurveyState.DRAFT",
+        "foreign_keys": []
+      },
+      {
+        "name": "booth_id",
+        "type": "VARCHAR(64)",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "ward_id",
+        "type": "VARCHAR(64)",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "demographics",
+        "type": "JSONB",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "device_id",
+        "type": "VARCHAR(128)",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "app_version",
+        "type": "VARCHAR(32)",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP WITH TIME ZONE",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function utc_now at 0x000001F7D58BAAC0>",
+        "foreign_keys": []
+      },
+      {
+        "name": "uploaded_at",
+        "type": "TIMESTAMP WITH TIME ZONE",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "processed_at",
+        "type": "TIMESTAMP WITH TIME ZONE",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_surveys_tenant_id",
+        "columns": [
+          "tenant_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_surveys_campaign_id",
+        "columns": [
+          "campaign_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_surveys_surveyor_id",
+        "columns": [
+          "surveyor_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_surveys_state",
+        "columns": [
+          "state"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_surveys_booth_id",
+        "columns": [
+          "booth_id"
+        ],
+        "unique": false
+      }
+    ],
+    "unique_constraints": []
+  },
+  "audio_objects": {
+    "columns": [
+      {
+        "name": "audio_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": true,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "tenant_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "tenants.tenant_id"
+        ]
+      },
+      {
+        "name": "survey_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "surveys.survey_id"
+        ]
+      },
+      {
+        "name": "storage_path",
+        "type": "VARCHAR(512)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "sha256_hash",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "file_size_bytes",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "duration_seconds",
+        "type": "FLOAT",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "mime_type",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "audio/wav",
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP WITH TIME ZONE",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function utc_now at 0x000001F7D58E58A0>",
+        "foreign_keys": []
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_audio_objects_survey_id",
+        "columns": [
+          "survey_id"
+        ],
+        "unique": true
+      },
+      {
+        "name": "ix_audio_objects_tenant_id",
+        "columns": [
+          "tenant_id"
+        ],
+        "unique": false
+      }
+    ],
+    "unique_constraints": []
+  },
+  "classifications": {
+    "columns": [
+      {
+        "name": "classification_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": true,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "tenant_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "tenants.tenant_id"
+        ]
+      },
+      {
+        "name": "survey_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "surveys.survey_id"
+        ]
+      },
+      {
+        "name": "relevance",
+        "type": "VARCHAR(32)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "sentiment",
+        "type": "VARCHAR(32)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "topic",
+        "type": "VARCHAR(128)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "evidence_text",
+        "type": "TEXT",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "start_ms",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "end_ms",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "confidence",
+        "type": "FLOAT",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "model_version",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "prompt_version",
+        "type": "VARCHAR(32)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "review_status",
+        "type": "VARCHAR(32)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "pending",
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP WITH TIME ZONE",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function utc_now at 0x000001F7D594D260>",
+        "foreign_keys": []
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_classifications_tenant_id",
+        "columns": [
+          "tenant_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_classifications_survey_id",
+        "columns": [
+          "survey_id"
+        ],
+        "unique": false
+      }
+    ],
+    "unique_constraints": []
+  },
+  "consents": {
+    "columns": [
+      {
+        "name": "consent_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": true,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "tenant_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "tenants.tenant_id"
+        ]
+      },
+      {
+        "name": "survey_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "surveys.survey_id"
+        ]
+      },
+      {
+        "name": "notice_version",
+        "type": "VARCHAR(32)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "language",
+        "type": "VARCHAR(16)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "method",
+        "type": "VARCHAR(32)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "granted_at",
+        "type": "TIMESTAMP WITH TIME ZONE",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function utc_now at 0x000001F7D58E4680>",
+        "foreign_keys": []
+      },
+      {
+        "name": "withdrawn_at",
+        "type": "TIMESTAMP WITH TIME ZONE",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_consents_tenant_id",
+        "columns": [
+          "tenant_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_consents_survey_id",
+        "columns": [
+          "survey_id"
+        ],
+        "unique": true
+      }
+    ],
+    "unique_constraints": []
+  },
+  "evidence_bundles": {
+    "columns": [
+      {
+        "name": "bundle_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": true,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "tenant_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "tenants.tenant_id"
+        ]
+      },
+      {
+        "name": "survey_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "surveys.survey_id"
+        ]
+      },
+      {
+        "name": "audio_sha256",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "gps_samples",
+        "type": "JSONB",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "device_telemetry",
+        "type": "JSONB",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "session_events",
+        "type": "JSONB",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP WITH TIME ZONE",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function utc_now at 0x000001F7D58E6A20>",
+        "foreign_keys": []
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_evidence_bundles_tenant_id",
+        "columns": [
+          "tenant_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_evidence_bundles_survey_id",
+        "columns": [
+          "survey_id"
+        ],
+        "unique": true
+      }
+    ],
+    "unique_constraints": []
+  },
+  "fraud_scores": {
+    "columns": [
+      {
+        "name": "score_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": true,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "tenant_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "tenants.tenant_id"
+        ]
+      },
+      {
+        "name": "survey_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "surveys.survey_id"
+        ]
+      },
+      {
+        "name": "level",
+        "type": "VARCHAR(16)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "reasons",
+        "type": "JSONB",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "calibration_version",
+        "type": "VARCHAR(32)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "v1.0",
+        "foreign_keys": []
+      },
+      {
+        "name": "computed_at",
+        "type": "TIMESTAMP WITH TIME ZONE",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function utc_now at 0x000001F7D594FBA0>",
+        "foreign_keys": []
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_fraud_scores_survey_id",
+        "columns": [
+          "survey_id"
+        ],
+        "unique": true
+      },
+      {
+        "name": "ix_fraud_scores_tenant_id",
+        "columns": [
+          "tenant_id"
+        ],
+        "unique": false
+      }
+    ],
+    "unique_constraints": []
+  },
+  "fraud_signals": {
+    "columns": [
+      {
+        "name": "signal_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": true,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "tenant_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "tenants.tenant_id"
+        ]
+      },
+      {
+        "name": "survey_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "surveys.survey_id"
+        ]
+      },
+      {
+        "name": "signal_type",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "value",
+        "type": "FLOAT",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "weight",
+        "type": "FLOAT",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "reason",
+        "type": "TEXT",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "computed_at",
+        "type": "TIMESTAMP WITH TIME ZONE",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function utc_now at 0x000001F7D594E980>",
+        "foreign_keys": []
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_fraud_signals_survey_id",
+        "columns": [
+          "survey_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_fraud_signals_tenant_id",
+        "columns": [
+          "tenant_id"
+        ],
+        "unique": false
+      }
+    ],
+    "unique_constraints": []
+  },
+  "review_events": {
+    "columns": [
+      {
+        "name": "event_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": true,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "tenant_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "tenants.tenant_id"
+        ]
+      },
+      {
+        "name": "survey_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "surveys.survey_id"
+        ]
+      },
+      {
+        "name": "reviewer_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "users.user_id"
+        ]
+      },
+      {
+        "name": "field_changed",
+        "type": "VARCHAR(128)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "old_value",
+        "type": "TEXT",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "new_value",
+        "type": "TEXT",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "reason",
+        "type": "TEXT",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP WITH TIME ZONE",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function utc_now at 0x000001F7D5978EA0>",
+        "foreign_keys": []
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_review_events_survey_id",
+        "columns": [
+          "survey_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_review_events_tenant_id",
+        "columns": [
+          "tenant_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_review_events_reviewer_id",
+        "columns": [
+          "reviewer_id"
+        ],
+        "unique": false
+      }
+    ],
+    "unique_constraints": []
+  },
+  "transcripts": {
+    "columns": [
+      {
+        "name": "transcript_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": true,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "tenant_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "tenants.tenant_id"
+        ]
+      },
+      {
+        "name": "survey_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "surveys.survey_id"
+        ]
+      },
+      {
+        "name": "language",
+        "type": "VARCHAR(16)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "original_text",
+        "type": "TEXT",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "translated_text",
+        "type": "TEXT",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "redacted_text",
+        "type": "TEXT",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "segments",
+        "type": "JSONB",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "model_name",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "model_version",
+        "type": "VARCHAR(32)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP WITH TIME ZONE",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function utc_now at 0x000001F7D58E7CE0>",
+        "foreign_keys": []
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_transcripts_survey_id",
+        "columns": [
+          "survey_id"
+        ],
+        "unique": true
+      },
+      {
+        "name": "ix_transcripts_tenant_id",
+        "columns": [
+          "tenant_id"
+        ],
+        "unique": false
+      }
+    ],
+    "unique_constraints": []
+  },
+  "verification_callbacks": {
+    "columns": [
+      {
+        "name": "callback_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": true,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "tenant_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "tenants.tenant_id"
+        ]
+      },
+      {
+        "name": "survey_id",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "surveys.survey_id"
+        ]
+      },
+      {
+        "name": "assigned_supervisor_id",
+        "type": "VARCHAR(64)",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "users.user_id"
+        ]
+      },
+      {
+        "name": "contact_phone",
+        "type": "VARCHAR(32)",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR(32)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "pending",
+        "foreign_keys": []
+      },
+      {
+        "name": "outcome_notes",
+        "type": "TEXT",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "sampling_reason",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "completed_at",
+        "type": "TIMESTAMP WITH TIME ZONE",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP WITH TIME ZONE",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function utc_now at 0x000001F7D59A4D60>",
+        "foreign_keys": []
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_verification_callbacks_survey_id",
+        "columns": [
+          "survey_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_verification_callbacks_tenant_id",
+        "columns": [
+          "tenant_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_verification_callbacks_assigned_supervisor_id",
+        "columns": [
+          "assigned_supervisor_id"
+        ],
+        "unique": false
+      }
+    ],
+    "unique_constraints": []
+  }
+}

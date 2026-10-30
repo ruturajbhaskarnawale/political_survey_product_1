@@ -1,97 +1,84 @@
-import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { AccuracyMetrics, SamplingAnalysis, ReviewQueueItem, VerificationCallback } from '../models/models';
+import { ApiClientService } from '../api/api-client.service';
+import {
+  AccuracyMetrics,
+  SamplingAnalysis,
+  ReviewQueueItem,
+  VerificationCallback,
+  TaxonomyResponse,
+  GlossaryResponse,
+  BlackoutStatus
+} from '../api/api.models';
 
 @Injectable({
   providedIn: 'root'
 })
 export class SurveyAdminService {
-  private apiUrl = 'http://127.0.0.1:8000/api/v1';
-
-  constructor(private http: HttpClient) {}
+  private readonly client = inject(ApiClientService);
 
   // F13: Accuracy Metrics
   getAccuracyMetrics(): Observable<AccuracyMetrics> {
-    return this.http.get<AccuracyMetrics>(`${this.apiUrl}/methodology/accuracy-metrics`);
+    return this.client.getAccuracyMetrics();
   }
 
   // F16: Sampling Quotas & Weighting
   getSamplingAnalysis(campaignId: string = 'camp-alpha-1'): Observable<SamplingAnalysis> {
-    return this.http.get<SamplingAnalysis>(`${this.apiUrl}/methodology/campaigns/${campaignId}/sampling-analysis`);
+    return this.client.getSamplingAnalysis(campaignId);
   }
 
   // F7: Supervisor Review Queue
   getReviewQueue(): Observable<ReviewQueueItem[]> {
-    return this.http.get<ReviewQueueItem[]>(`${this.apiUrl}/oversight/review-queue`);
+    return this.client.getReviewQueue();
   }
 
-  // F7: Submit Human Review Correction with Reason
+  // F7: Submit Human Review Correction
   submitCorrection(classificationId: string, field: string, newValue: string, reason: string): Observable<any> {
-    return this.http.post(`${this.apiUrl}/oversight/review/${classificationId}/correct`, {
-      field_changed: field,
-      old_value: '',
-      new_value: newValue,
-      reason: reason
-    });
+    return this.client.submitCorrection(classificationId, field, newValue, reason);
   }
 
   // F10: Verification Callbacks
   getCallbacks(): Observable<VerificationCallback[]> {
-    return this.http.get<VerificationCallback[]>(`${this.apiUrl}/integrity/callbacks`);
+    return this.client.getCallbacks();
   }
 
   generateCallbackSample(campaignId: string = 'camp-alpha-1'): Observable<any> {
-    return this.http.post(`${this.apiUrl}/integrity/callbacks/sample`, {
-      campaign_id: campaignId,
-      sample_percentage: 1.0
-    });
+    return this.client.generateCallbackSample(campaignId);
   }
 
   logCallbackOutcome(callbackId: string, status: string, notes: string): Observable<any> {
-    return this.http.post(`${this.apiUrl}/integrity/callbacks/${callbackId}/outcome`, {
-      status,
-      notes
-    });
+    return this.client.logCallbackOutcome(callbackId, status, notes);
   }
 
   // F15: Issue Taxonomy
-  getTaxonomy(campaignId: string = 'camp-alpha-1'): Observable<any> {
-    return this.http.get(`${this.apiUrl}/methodology/campaigns/${campaignId}/taxonomy`);
+  getTaxonomy(campaignId: string = 'camp-alpha-1'): Observable<TaxonomyResponse> {
+    return this.client.getTaxonomy(campaignId);
   }
 
-  updateTaxonomy(campaignId: string, version: string, categories: string[]): Observable<any> {
-    return this.http.post(`${this.apiUrl}/methodology/campaigns/${campaignId}/taxonomy`, {
-      taxonomy_version: version,
-      categories
-    });
+  updateTaxonomy(campaignId: string, version: string, categories: string[]): Observable<TaxonomyResponse> {
+    return this.client.updateTaxonomy(campaignId, version, categories);
   }
 
   // F14: Vernacular Glossary
-  getGlossary(campaignId: string = 'camp-alpha-1'): Observable<any> {
-    return this.http.get(`${this.apiUrl}/methodology/campaigns/${campaignId}/glossary`);
+  getGlossary(campaignId: string = 'camp-alpha-1'): Observable<GlossaryResponse> {
+    return this.client.getGlossary(campaignId);
   }
 
-  updateGlossary(campaignId: string, terms: Record<string, string>): Observable<any> {
-    return this.http.post(`${this.apiUrl}/methodology/campaigns/${campaignId}/glossary`, {
-      terms
-    });
+  updateGlossary(campaignId: string, terms: Record<string, string>): Observable<GlossaryResponse> {
+    return this.client.updateGlossary(campaignId, terms);
   }
 
   // F17: Election Silent Period Blackout
+  getBlackoutStatus(campaignId: string = 'camp-alpha-1'): Observable<BlackoutStatus> {
+    return this.client.getBlackoutStatus(campaignId);
+  }
+
   setBlackout(campaignId: string, startIso: string | null, endIso: string | null): Observable<any> {
-    return this.http.post(`${this.apiUrl}/methodology/campaigns/${campaignId}/blackout`, {
-      blackout_start: startIso,
-      blackout_end: endIso
-    });
+    return this.client.setBlackout(campaignId, startIso, endIso);
   }
 
   // F18: Multi-Format Verified Exports
-  exportData(campaignId: string = 'camp-alpha-1', format: string = 'csv'): Observable<any> {
-    return this.http.get(`${this.apiUrl}/methodology/campaigns/${campaignId}/export?format=${format}`, {
-      observe: 'response',
-      responseType: 'text'
-    });
+  exportData(campaignId: string = 'camp-alpha-1', format: string = 'csv'): Observable<{ body: string; sha256: string | null }> {
+    return this.client.exportData(campaignId, format);
   }
 }
-

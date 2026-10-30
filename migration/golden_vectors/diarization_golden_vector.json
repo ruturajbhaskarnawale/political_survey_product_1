@@ -1,0 +1,28 @@
+{
+  "input": [
+    {
+      "start_ms": 0,
+      "end_ms": 2500,
+      "text": "Are you satisfied with local water supply?"
+    },
+    {
+      "start_ms": 2600,
+      "end_ms": 6500,
+      "text": "No, we only get water once every three days."
+    }
+  ],
+  "output": [
+    {
+      "speaker": "surveyor",
+      "start_ms": 0,
+      "end_ms": 2500,
+      "text": "Are you satisfied with local water supply?"
+    },
+    {
+      "speaker": "respondent",
+      "start_ms": 2600,
+      "end_ms": 6500,
+      "text": "No, we only get water once every three days."
+    }
+  ]
+}

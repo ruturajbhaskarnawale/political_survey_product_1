@@ -1,0 +1,28 @@
+{
+  "current_head": "f5023a8bf582",
+  "revisions": [
+    {
+      "revision_id": "f5023a8bf582",
+      "down_revision": null,
+      "description": "001_initial_schema",
+      "file": "backend/alembic/versions/f5023a8bf582_001_initial_schema.py",
+      "tables_created": [
+        "tenants",
+        "campaigns",
+        "retention_policies",
+        "users",
+        "access_logs",
+        "surveys",
+        "audio_objects",
+        "classifications",
+        "consents",
+        "evidence_bundles",
+        "fraud_scores",
+        "fraud_signals",
+        "review_events",
+        "transcripts",
+        "verification_callbacks"
+      ]
+    }
+  ]
+}

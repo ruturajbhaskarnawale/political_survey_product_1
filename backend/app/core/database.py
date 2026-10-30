@@ -2,11 +2,15 @@ from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, Asyn
 from sqlalchemy.orm import declarative_base
 from app.core.config import settings
 
-# Engine configuration (compatible with both SQLite aiosqlite and PostgreSQL asyncpg)
+# Dedicated PostgreSQL async engine with connection pooling and healthchecks
 engine = create_async_engine(
     settings.DATABASE_URL,
     echo=False,
-    future=True
+    future=True,
+    pool_size=10,
+    max_overflow=20,
+    pool_pre_ping=True,
+    pool_recycle=3600
 )
 
 AsyncSessionLocal = async_sessionmaker(

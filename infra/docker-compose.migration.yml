@@ -1,0 +1,90 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: field_survey_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-survey_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dev_secret_pw_change_me}
+      POSTGRES_DB: ${POSTGRES_DB:-field_survey_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U survey_admin -d field_survey_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  minio:
+    image: minio/minio:RELEASE.2024-01-18T22-51-28Z
+    container_name: field_survey_minio
+    restart: always
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minio_admin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minio_dev_password_change_me}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend-python:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: field_survey_python_legacy
+    restart: always
+    environment:
+      ENVIRONMENT: production
+      DATABASE_URL: postgresql+asyncpg://survey_admin:dev_secret_pw_change_me@postgres:5432/field_survey_db
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev_insecure_secret_key_must_be_changed_in_prod_64_bytes_len_12345678}
+      STORAGE_BACKEND: local
+      LOCAL_STORAGE_DIR: /app/storage_data
+    ports:
+      - "8001:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  backend-nest:
+    build:
+      context: ../backend-nest
+      dockerfile: Dockerfile
+    container_name: field_survey_nest_target
+    restart: always
+    environment:
+      ENVIRONMENT: production
+      DATABASE_URL: postgresql://survey_admin:dev_secret_pw_change_me@postgres:5432/field_survey_db
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev_insecure_secret_key_must_be_changed_in_prod_64_bytes_len_12345678}
+      STORAGE_BACKEND: local
+      LOCAL_STORAGE_DIR: /app/storage_data
+    ports:
+      - "8002:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  strangler-proxy:
+    image: nginx:alpine
+    container_name: field_survey_strangler_proxy
+    restart: always
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./nginx-strangler.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - backend-python
+      - backend-nest
+
+volumes:
+  postgres_data:
+  minio_data:
+

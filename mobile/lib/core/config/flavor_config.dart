@@ -11,26 +11,36 @@ class FlavorConfig {
     required this.apiBaseUrl,
   });
 
-  static late FlavorConfig current;
+  static FlavorConfig? _current;
+
+  static FlavorConfig get current {
+    if (_current == null) {
+      initialize(AppFlavor.dev);
+    }
+    return _current!;
+  }
+
+  static set current(FlavorConfig val) => _current = val;
 
   static void initialize(AppFlavor flavor) {
     switch (flavor) {
       case AppFlavor.dev:
-        current = const FlavorConfig(
+        _current = const FlavorConfig(
           flavor: AppFlavor.dev,
           appTitle: 'Field Survey (Dev)',
-          apiBaseUrl: 'http://10.0.2.2:8000/api/v1', // Android emulator localhost alias
+          apiBaseUrl:
+              'http://10.0.2.2:8000/api/v1', // Android emulator localhost alias
         );
         break;
       case AppFlavor.staging:
-        current = const FlavorConfig(
+        _current = const FlavorConfig(
           flavor: AppFlavor.staging,
           appTitle: 'Field Survey (Staging)',
           apiBaseUrl: 'https://staging.fieldsurvey.internal/api/v1',
         );
         break;
       case AppFlavor.prod:
-        current = const FlavorConfig(
+        _current = const FlavorConfig(
           flavor: AppFlavor.prod,
           appTitle: 'Field Survey',
           apiBaseUrl: 'https://api.fieldsurvey.internal/api/v1',
@@ -39,4 +49,3 @@ class FlavorConfig {
     }
   }
 }
-

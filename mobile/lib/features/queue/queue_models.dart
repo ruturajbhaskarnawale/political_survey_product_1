@@ -17,7 +17,7 @@ extension QueueStateExtension on QueueState {
 
   static QueueState fromString(String val) {
     return QueueState.values.firstWhere(
-      (e) => e.name == val.toUpperCase(),
+      (e) => e.name.toUpperCase() == val.toUpperCase(),
       orElse: () => QueueState.draft,
     );
   }
@@ -112,7 +112,8 @@ class QueueStateMachine {
       case QueueState.uploaded:
         return to == QueueState.processing || to == QueueState.failedRetryable;
       case QueueState.processing:
-        return to == QueueState.processed || to == QueueState.failedNeedsAttention;
+        return to == QueueState.processed ||
+            to == QueueState.failedNeedsAttention;
       case QueueState.failedRetryable:
         return to == QueueState.queued || to == QueueState.failedNeedsAttention;
       case QueueState.failedNeedsAttention:

@@ -1,0 +1,31 @@
+{
+  "csv_format": {
+    "delimiter": ",",
+    "lineterminator": "\\r\\n",
+    "columns": [
+      "survey_id",
+      "campaign_id",
+      "state",
+      "booth_id",
+      "ward_id",
+      "created_at",
+      "uploaded_at",
+      "sentiment",
+      "topic",
+      "evidence_text"
+    ],
+    "sample_body": "survey_id,campaign_id,state,booth_id,ward_id,created_at,uploaded_at,sentiment,topic,evidence_text\r\nsrv-test-01,camp-alpha-1,PROCESSED,Booth-1,Ward-10,2026-10-29T10:00:00+00:00,2026-10-29T10:05:00+00:00,positive,water,Clean water supply reported\r\n",
+    "sample_sha256": "f74d363fed085712453bc26e8bb980219bb81e444b9945d427311657843eb652",
+    "header_checksum_name": "X-Export-SHA256"
+  },
+  "json_format": {
+    "root": "surveys",
+    "header_checksum_name": "X-Export-SHA256"
+  },
+  "blackout_rules": {
+    "statutory_law": "Representation of the People Act 1951, Section 126",
+    "window_duration_hours": 48,
+    "http_status_when_active": 403,
+    "error_code": "BLACKOUT_WINDOW_ACTIVE"
+  }
+}

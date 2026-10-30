@@ -1,0 +1,157 @@
+/* Section 8: Shared Design Tokens */
+:root {
+  /* Brand Tokens */
+  --brand-primary: #0F766E;
+  --brand-primary-hover: #115E59;
+  --brand-secondary: #4338CA;
+  --brand-secondary-hover: #3730A3;
+
+  /* Surfaces & Backgrounds */
+  --surface-canvas: #F7F9F8;
+  --surface: #FFFFFF;
+  --surface-card: #FFFFFF;
+  --surface-raised: #FFFFFF;
+  --surface-header: #0F172A;
+  --surface-border: #E2E8F0;
+  --border: #E2E8F0;
+  --border-subtle: #E2E8F0;
+  --border-hover: #0F766E;
+  --surface-subtle: #F1F5F9;
+  --surface-hover: #E2E8F0;
+
+  /* Typography Colors */
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --text-inverse: #FFFFFF;
+
+  /* Semantic Status Tokens (Color + Pair with Icon/Text) */
+  --status-relevant: #15803D;
+  --status-relevant-bg: #DCFCE7;
+  --status-offtopic: #B91C1C;
+  --status-offtopic-bg: #FEE2E2;
+  --status-uncertain: #B45309;
+  --status-uncertain-bg: #FEF3C7;
+
+  /* Semantic Aliases */
+  --success: #15803D;
+  --success-bg: #DCFCE7;
+  --warning: #B45309;
+  --warning-bg: #FEF3C7;
+  --danger: #B91C1C;
+  --danger-bg: #FEE2E2;
+
+  /* Fraud Risk Tokens (Paired with Icons) */
+  --risk-low: #15803D;
+  --risk-low-bg: #DCFCE7;
+  --risk-medium: #B45309;
+  --risk-medium-bg: #FEF3C7;
+  --risk-high: #B91C1C;
+  --risk-high-bg: #FEE2E2;
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Corner Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-control: 8px;
+  --radius-card: 16px;
+  --radius-full: 9999px;
+
+  /* Font sizes */
+  --font-xs: 12px;
+  --font-sm: 13px;
+  --font-md: 14px;
+  --font-lg: 16px;
+  --font-xl: 18px;
+  --font-2xl: 22px;
+  --font-3xl: 28px;
+
+  /* Density Defaults (Comfortable) */
+  --table-cell-padding: 12px 16px;
+  --control-padding: 8px 14px;
+  --font-size-base: 14px;
+  --line-height-base: 1.5;
+
+  /* Motion Timing */
+  --motion-fast: 120ms;
+  --motion-base: 220ms;
+  --motion-slow: 360ms;
+  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dark Mode Tokens */
+[data-theme="dark"] {
+  --brand-primary: #5EEAD4;
+  --brand-primary-hover: #2DD4BF;
+  --brand-secondary: #A5B4FC;
+  --brand-secondary-hover: #818CF8;
+
+  --surface-canvas: #070e0d;
+  --surface: #111e1c;
+  --surface-card: #14211e;
+  --surface-raised: #1a2c28;
+  --surface-header: #070D0C;
+  --surface-border: #233b36;
+  --border: #233b36;
+  --border-subtle: #233b36;
+  --border-hover: #5EEAD4;
+  --surface-subtle: #192724;
+  --surface-hover: #223733;
+
+  --text-primary: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --text-inverse: #0B1412;
+
+  --status-relevant: #4ADE80;
+  --status-relevant-bg: rgba(74, 222, 128, 0.18);
+  --status-offtopic: #F87171;
+  --status-offtopic-bg: rgba(248, 113, 113, 0.18);
+  --status-uncertain: #FBBF24;
+  --status-uncertain-bg: rgba(251, 191, 36, 0.18);
+
+  --success: #4ADE80;
+  --success-bg: rgba(74, 222, 128, 0.18);
+  --warning: #FBBF24;
+  --warning-bg: rgba(251, 191, 36, 0.18);
+  --danger: #F87171;
+  --danger-bg: rgba(248, 113, 113, 0.18);
+
+  --risk-low: #4ADE80;
+  --risk-low-bg: rgba(74, 222, 128, 0.18);
+  --risk-medium: #FBBF24;
+  --risk-medium-bg: rgba(251, 191, 36, 0.18);
+  --risk-high: #F87171;
+  --risk-high-bg: rgba(248, 113, 113, 0.18);
+}
+
+/* Compact Density Override */
+[data-density="compact"] {
+  --table-cell-padding: 6px 10px;
+  --control-padding: 4px 10px;
+  --font-size-base: 13px;
+  --line-height-base: 1.35;
+  --space-4: 10px;
+  --space-6: 16px;
+  --radius-card: 10px;
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

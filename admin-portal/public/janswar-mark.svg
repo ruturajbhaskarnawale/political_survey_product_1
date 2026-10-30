@@ -1,0 +1,27 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="markLeftWing" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <linearGradient id="markRightWing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <linearGradient id="markDot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#0369A1" />
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(10, 10)">
+    <!-- Central Head Circle -->
+    <circle cx="22" cy="11" r="5.2" fill="url(#markDot)" />
+    <!-- Left Wing (Cyan Acoustic Wave) -->
+    <path d="M21 19C12 19 7 25 6 34C12 33 18 29 21 23Z" fill="url(#markLeftWing)" />
+    <!-- Right Wing (Royal Blue Acoustic Wave) -->
+    <path d="M23 19C32 19 37 25 38 34C32 33 26 29 23 23Z" fill="url(#markRightWing)" />
+    <!-- Center Resonance Core -->
+    <path d="M20.5 24C21.5 30 22.5 30 23.5 24Z" fill="#0284C7" opacity="0.85" />
+  </g>
+</svg>

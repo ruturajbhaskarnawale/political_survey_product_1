@@ -4,8 +4,12 @@ from sqlalchemy import (
     Column, String, Integer, Float, Boolean, DateTime, ForeignKey, 
     Text, Enum, JSON, Index, UniqueConstraint
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import relationship
 from app.core.database import Base
+
+# Universal JSON type: Maps to native binary JSONB on PostgreSQL
+JSONType = JSON().with_variant(JSONB, "postgresql")
 
 def utc_now():
     return datetime.now(timezone.utc)
@@ -45,7 +49,7 @@ class User(Base):
     email = Column(String(255), nullable=False)
     hashed_password = Column(String(255), nullable=False)
     full_name = Column(String(255), nullable=False)
-    role = Column(Enum(UserRole), default=UserRole.SURVEYOR, nullable=False)
+    role = Column(Enum(UserRole, name="user_role"), default=UserRole.SURVEYOR, nullable=False)
     created_at = Column(DateTime(timezone=True), default=utc_now, nullable=False)
     is_active = Column(Boolean, default=True, nullable=False)
 
@@ -60,11 +64,11 @@ class Campaign(Base):
     tenant_id = Column(String(64), ForeignKey("tenants.tenant_id"), nullable=False, index=True)
     name = Column(String(255), nullable=False)
     target_area = Column(String(255), nullable=True)
-    survey_template = Column(JSON, nullable=True)
+    survey_template = Column(JSONType, nullable=True)
     taxonomy_version = Column(String(32), default="v1.0", nullable=False)
-    custom_taxonomy = Column(JSON, nullable=True)
-    glossary = Column(JSON, nullable=True)
-    quotas = Column(JSON, nullable=True)
+    custom_taxonomy = Column(JSONType, nullable=True)
+    glossary = Column(JSONType, nullable=True)
+    quotas = Column(JSONType, nullable=True)
     blackout_start = Column(DateTime(timezone=True), nullable=True)
     blackout_end = Column(DateTime(timezone=True), nullable=True)
     created_at = Column(DateTime(timezone=True), default=utc_now, nullable=False)
@@ -78,10 +82,10 @@ class Survey(Base):
     campaign_id = Column(String(64), ForeignKey("campaigns.campaign_id"), nullable=False, index=True)
     surveyor_id = Column(String(64), ForeignKey("users.user_id"), nullable=False, index=True)
     
-    state = Column(Enum(SurveyState), default=SurveyState.DRAFT, nullable=False, index=True)
+    state = Column(Enum(SurveyState, name="survey_state"), default=SurveyState.DRAFT, nullable=False, index=True)
     booth_id = Column(String(64), nullable=True, index=True)
     ward_id = Column(String(64), nullable=True)
-    demographics = Column(JSON, nullable=True)
+    demographics = Column(JSONType, nullable=True)
     device_id = Column(String(128), nullable=True)
     app_version = Column(String(32), nullable=True)
     
@@ -121,9 +125,9 @@ class EvidenceBundle(Base):
     tenant_id = Column(String(64), ForeignKey("tenants.tenant_id"), nullable=False, index=True)
     survey_id = Column(String(64), ForeignKey("surveys.survey_id"), nullable=False, unique=True, index=True)
     audio_sha256 = Column(String(64), nullable=False)
-    gps_samples = Column(JSON, nullable=False) # [{"lat": ..., "lng": ..., "accuracy_m": ..., "is_mock": bool, "timestamp": ...}]
-    device_telemetry = Column(JSON, nullable=True) # battery, storage, attestation
-    session_events = Column(JSON, nullable=True) # pauses, interruptions
+    gps_samples = Column(JSONType, nullable=False) # [{"lat": ..., "lng": ..., "accuracy_m": ..., "is_mock": bool, "timestamp": ...}]
+    device_telemetry = Column(JSONType, nullable=True) # battery, storage, attestation
+    session_events = Column(JSONType, nullable=True) # pauses, interruptions
     created_at = Column(DateTime(timezone=True), default=utc_now, nullable=False)
 
 class Transcript(Base):
@@ -136,7 +140,7 @@ class Transcript(Base):
     original_text = Column(Text, nullable=False)
     translated_text = Column(Text, nullable=True)
     redacted_text = Column(Text, nullable=True)
-    segments = Column(JSON, nullable=False) # list of [{"start_ms": int, "end_ms": int, "text": str, "speaker": str}]
+    segments = Column(JSONType, nullable=False) # list of [{"start_ms": int, "end_ms": int, "text": str, "speaker": str}]
     model_name = Column(String(64), nullable=False)
     model_version = Column(String(32), nullable=False)
     created_at = Column(DateTime(timezone=True), default=utc_now, nullable=False)
@@ -178,7 +182,7 @@ class FraudScore(Base):
     tenant_id = Column(String(64), ForeignKey("tenants.tenant_id"), nullable=False, index=True)
     survey_id = Column(String(64), ForeignKey("surveys.survey_id"), nullable=False, unique=True, index=True)
     level = Column(String(16), nullable=False) # 'low', 'medium', 'high'
-    reasons = Column(JSON, nullable=False) # list of reason strings
+    reasons = Column(JSONType, nullable=False) # list of reason strings
     calibration_version = Column(String(32), default="v1.0", nullable=False)
     computed_at = Column(DateTime(timezone=True), default=utc_now, nullable=False)
 

@@ -1,0 +1,16 @@
+{
+  "password_input": "SecurePassword123!",
+  "argon2_hash": "$argon2id$v=19$m=65536,t=3,p=4$ifEeA6D03jtHCOGcU+q9Vw$riMegoyG/cq81pXJ6ymrZWWuJ994lk6cGZUq9H5X0yg",
+  "verification_valid": true,
+  "verification_invalid": false,
+  "claims_input": {
+    "sub": "usr-test-123",
+    "tenant_id": "tenant-alpha",
+    "role": "supervisor",
+    "email": "supervisor@test.com"
+  },
+  "jwt_algorithm": "HS256",
+  "decoded_token_sub": "usr-test-123",
+  "decoded_token_tenant": "tenant-alpha",
+  "decoded_token_role": "supervisor"
+}

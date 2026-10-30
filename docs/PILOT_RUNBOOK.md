@@ -9,8 +9,26 @@ This runbook provides operational instructions for conducting field pilot survey
 
 ### Prerequisites
 - Python 3.11+
-- PostgreSQL or SQLite (development/offline container)
+- PostgreSQL 16+ (Local service on port 5432 or Docker container)
 - MinIO or S3-compatible bucket for encrypted audio storage
+
+### Database Setup & Migrations (PostgreSQL)
+1. **Provision PostgreSQL Database**:
+   ```sql
+   CREATE DATABASE field_survey_db;
+   CREATE USER survey_admin WITH ENCRYPTED PASSWORD 'dev_secret_pw_change_me';
+   GRANT ALL PRIVILEGES ON DATABASE field_survey_db TO survey_admin;
+   ```
+2. **Configure `.env`**:
+   ```bash
+   cp .env.example .env
+   # Update DATABASE_URL=postgresql+asyncpg://survey_admin:dev_secret_pw_change_me@localhost:5432/field_survey_db
+   ```
+3. **Run Alembic Migrations**:
+   ```bash
+   cd backend
+   alembic upgrade head
+   ```
 
 ### Launching the Backend
 ```bash
@@ -18,7 +36,7 @@ This runbook provides operational instructions for conducting field pilot survey
 cd backend
 pip install -r requirements.txt
 
-# 2. Run Database Migrations & Start Server
+# 2. Start API Server
 uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 

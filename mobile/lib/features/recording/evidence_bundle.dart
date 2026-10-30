@@ -16,12 +16,12 @@ class GPSSample {
   });
 
   Map<String, dynamic> toJson() => {
-        'lat': lat,
-        'lng': lng,
-        'accuracy_m': accuracyM,
-        'is_mock': isMock,
-        'timestamp': timestamp.toIso8601String(),
-      };
+    'lat': lat,
+    'lng': lng,
+    'accuracy_m': accuracyM,
+    'is_mock': isMock,
+    'timestamp': timestamp.toIso8601String(),
+  };
 }
 
 class EvidenceBundle {
@@ -38,11 +38,11 @@ class EvidenceBundle {
   });
 
   Map<String, dynamic> toJson() => {
-        'audio_sha256': audioSha256,
-        'gps_samples': gpsSamples.map((e) => e.toJson()).toList(),
-        'device_telemetry': deviceTelemetry,
-        'session_events': sessionEvents,
-      };
+    'audio_sha256': audioSha256,
+    'gps_samples': gpsSamples.map((e) => e.toJson()).toList(),
+    'device_telemetry': deviceTelemetry,
+    'session_events': sessionEvents,
+  };
 
   static String computeSha256(List<int> bytes) {
     return sha256.convert(bytes).toString();

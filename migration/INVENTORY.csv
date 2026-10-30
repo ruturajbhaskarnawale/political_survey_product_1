@@ -1,0 +1,228 @@
+Category,Source_File,Source_Symbol_Or_Key,Lines,Description_And_Purpose,Target_Nest_Location,Status
+Route,backend/app/main.py,POST /api/v1/auth/login,Endpoint Definition,Login,src/modules/authentication/authentication.controller.ts,Mapped
+Route,backend/app/main.py,POST /api/v1/auth/refresh,Endpoint Definition,Refresh Token,src/modules/authentication/authentication.controller.ts,Mapped
+Route,backend/app/api/campaigns.py,GET /api/v1/campaigns,Endpoint Definition,List Campaigns,src/modules/campaigns/campaigns.controller.ts,Mapped
+Route,backend/app/api/campaigns.py,POST /api/v1/campaigns,Endpoint Definition,Create Campaign,src/modules/campaigns/campaigns.controller.ts,Mapped
+Route,backend/app/main.py,POST /api/v1/surveys,Endpoint Definition,Create Survey,src/modules/surveys_&_evidence/surveys_&_evidence.controller.ts,Mapped
+Route,backend/app/main.py,PUT /api/v1/surveys/{survey_id}/audio,Endpoint Definition,Upload Survey Audio,src/modules/surveys_&_evidence/surveys_&_evidence.controller.ts,Mapped
+Route,backend/app/main.py,GET /api/v1/surveys/{survey_id}/clips/{segment_id},Endpoint Definition,Get Clip Signed Url,src/modules/surveys_&_evidence/surveys_&_evidence.controller.ts,Mapped
+Route,backend/app/main.py,POST /api/v1/surveys/{survey_id}/withdraw,Endpoint Definition,Withdraw Consent,src/modules/surveys_&_evidence/surveys_&_evidence.controller.ts,Mapped
+Route,backend/app/main.py,POST /api/v1/surveys/{survey_id}/process,Endpoint Definition,Trigger Survey Processing,src/modules/ai_pipeline_&_results/ai_pipeline_&_results.controller.ts,Mapped
+Route,backend/app/main.py,GET /api/v1/surveys/{survey_id}/results,Endpoint Definition,Get Survey Results,src/modules/ai_pipeline_&_results/ai_pipeline_&_results.controller.ts,Mapped
+Route,backend/app/main.py,GET /api/v1/oversight/review-queue,Endpoint Definition,Get Supervisor Review Queue,src/modules/supervisor_review_&_data_rights/supervisor_review_&_data_rights.controller.ts,Mapped
+Route,backend/app/main.py,POST /api/v1/oversight/review/{classification_id}/correct,Endpoint Definition,Correct Classification,src/modules/supervisor_review_&_data_rights/supervisor_review_&_data_rights.controller.ts,Mapped
+Route,backend/app/main.py,POST /api/v1/oversight/retention/run-purge,Endpoint Definition,Run Retention Purge Job,src/modules/supervisor_review_&_data_rights/supervisor_review_&_data_rights.controller.ts,Mapped
+Route,backend/app/main.py,POST /api/v1/integrity/surveys/{survey_id}/fraud-evaluate,Endpoint Definition,Run multi-signal fraud evaluation,src/modules/integrity_&_privacy_tooling/integrity_&_privacy_tooling.controller.ts,Mapped
+Route,backend/app/main.py,GET /api/v1/integrity/surveys/{survey_id}/fraud-score,Endpoint Definition,Get fraud score for survey,src/modules/integrity_&_privacy_tooling/integrity_&_privacy_tooling.controller.ts,Mapped
+Route,backend/app/main.py,POST /api/v1/integrity/callbacks/sample,Endpoint Definition,Generate stratified verification callback sample,src/modules/integrity_&_privacy_tooling/integrity_&_privacy_tooling.controller.ts,Mapped
+Route,backend/app/main.py,GET /api/v1/integrity/callbacks,Endpoint Definition,List pending verification callbacks,src/modules/integrity_&_privacy_tooling/integrity_&_privacy_tooling.controller.ts,Mapped
+Route,backend/app/main.py,POST /api/v1/integrity/callbacks/{callback_id}/outcome,Endpoint Definition,Log verification callback outcome,src/modules/integrity_&_privacy_tooling/integrity_&_privacy_tooling.controller.ts,Mapped
+Route,backend/app/main.py,POST /api/v1/integrity/surveys/{survey_id}/redact-pii,Endpoint Definition,Redact PII from transcript,src/modules/integrity_&_privacy_tooling/integrity_&_privacy_tooling.controller.ts,Mapped
+Route,backend/app/main.py,GET /api/v1/methodology/accuracy-metrics,Endpoint Definition,Get model accuracy metrics and latency benchmarks,src/modules/survey_methodology_&_governance/survey_methodology_&_governance.controller.ts,Mapped
+Route,backend/app/main.py,POST /api/v1/methodology/campaigns/{campaign_id}/glossary,Endpoint Definition,Update campaign vernacular glossary,src/modules/survey_methodology_&_governance/survey_methodology_&_governance.controller.ts,Mapped
+Route,backend/app/main.py,GET /api/v1/methodology/campaigns/{campaign_id}/glossary,Endpoint Definition,Get campaign vernacular glossary,src/modules/survey_methodology_&_governance/survey_methodology_&_governance.controller.ts,Mapped
+Route,backend/app/main.py,POST /api/v1/methodology/campaigns/{campaign_id}/taxonomy,Endpoint Definition,Update versioned civic issue taxonomy,src/modules/survey_methodology_&_governance/survey_methodology_&_governance.controller.ts,Mapped
+Route,backend/app/main.py,GET /api/v1/methodology/campaigns/{campaign_id}/taxonomy,Endpoint Definition,Get current issue taxonomy,src/modules/survey_methodology_&_governance/survey_methodology_&_governance.controller.ts,Mapped
+Route,backend/app/main.py,POST /api/v1/methodology/campaigns/{campaign_id}/quotas,Endpoint Definition,Configure booth/ward sampling quotas,src/modules/survey_methodology_&_governance/survey_methodology_&_governance.controller.ts,Mapped
+Route,backend/app/main.py,GET /api/v1/methodology/campaigns/{campaign_id}/sampling-analysis,Endpoint Definition,Get sampling quota and statistical weighting analysis,src/modules/survey_methodology_&_governance/survey_methodology_&_governance.controller.ts,Mapped
+Route,backend/app/main.py,POST /api/v1/methodology/campaigns/{campaign_id}/blackout,Endpoint Definition,Set publication blackout window (election silent period),src/modules/survey_methodology_&_governance/survey_methodology_&_governance.controller.ts,Mapped
+Route,backend/app/main.py,GET /api/v1/methodology/campaigns/{campaign_id}/export,Endpoint Definition,Export survey data with SHA-256 manifest,src/modules/survey_methodology_&_governance/survey_methodology_&_governance.controller.ts,Mapped
+Route,backend/app/main.py,GET /health,Endpoint Definition,Health Check,src/modules/health/health.controller.ts,Mapped
+Function/Service,backend/alembic/env.py,run_migrations_offline,32-43,Run migrations in 'offline' mode.,src/modules/alembic/env.service.ts,Mapped
+Function/Service,backend/alembic/env.py,do_run_migrations,46-50,Function do_run_migrations,src/modules/alembic/env.service.ts,Mapped
+Function/Service,backend/alembic/env.py,run_async_migrations,53-64,Run migrations in 'online' mode with async engine.,src/modules/alembic/env.service.ts,Mapped
+Function/Service,backend/alembic/env.py,run_migrations_online,67-69,Run migrations in 'online' mode.,src/modules/alembic/env.service.ts,Mapped
+Function/Service,backend/alembic/versions/f5023a8bf582_001_initial_schema.py,upgrade,22-266,Function upgrade,src/modules/versions/f5023a8bf582_001_initial_schema.service.ts,Mapped
+Function/Service,backend/alembic/versions/f5023a8bf582_001_initial_schema.py,downgrade,270-316,Function downgrade,src/modules/versions/f5023a8bf582_001_initial_schema.service.ts,Mapped
+Function/Service,backend/app/main.py,lifespan,15-23,Function lifespan,src/modules/app/main.service.ts,Mapped
+Function/Service,backend/app/main.py,health_check,51-57,Function health_check,src/modules/app/main.service.ts,Mapped
+DTO,backend/app/api/integrity_routes.py,CallbackSampleRequest,22-24,Class CallbackSampleRequest,src/modules/integrity_routes/dto/callbacksamplerequest.dto.ts,Mapped
+DTO,backend/app/api/integrity_routes.py,CallbackOutcomeRequest,26-28,Class CallbackOutcomeRequest,src/modules/integrity_routes/dto/callbackoutcomerequest.dto.ts,Mapped
+DTO,backend/app/api/integrity_routes.py,RedactTranscriptResponse,30-35,Class RedactTranscriptResponse,src/modules/integrity_routes/dto/redacttranscriptresponse.dto.ts,Mapped
+DTO,backend/app/api/methodology_routes.py,GlossaryUpdateRequest,23-24,Class GlossaryUpdateRequest,src/modules/methodology_routes/dto/glossaryupdaterequest.dto.ts,Mapped
+DTO,backend/app/api/methodology_routes.py,TaxonomyUpdateRequest,26-28,Class TaxonomyUpdateRequest,src/modules/methodology_routes/dto/taxonomyupdaterequest.dto.ts,Mapped
+DTO,backend/app/api/methodology_routes.py,QuotasUpdateRequest,30-31,Class QuotasUpdateRequest,src/modules/methodology_routes/dto/quotasupdaterequest.dto.ts,Mapped
+DTO,backend/app/api/methodology_routes.py,BlackoutUpdateRequest,33-35,Class BlackoutUpdateRequest,src/modules/methodology_routes/dto/blackoutupdaterequest.dto.ts,Mapped
+Config,backend/app/core/config.py,Settings,5-45,Class Settings,src/config/configuration.ts,Mapped
+Function/Service,backend/app/core/database.py,get_db,25-35,Async database session dependency.,src/modules/core/database.service.ts,Mapped
+Class/Model,backend/app/core/dependencies.py,CurrentUserContext,13-18,Class CurrentUserContext,src/modules/dependencies/currentusercontext.service.ts,Mapped
+Function/Service,backend/app/core/dependencies.py,get_current_user_context,20-72,Function get_current_user_context,src/modules/core/dependencies.service.ts,Mapped
+Function/Service,backend/app/core/dependencies.py,require_roles,74-83,Role-based authorization guard.,src/modules/core/dependencies.service.ts,Mapped
+Function/Service,backend/app/core/security.py,hash_password,10-12,Hash password using Argon2id algorithm.,src/modules/core/security.service.ts,Mapped
+Function/Service,backend/app/core/security.py,verify_password,14-16,Verify password against Argon2id hash.,src/modules/core/security.service.ts,Mapped
+Function/Service,backend/app/core/security.py,create_access_token,18-28,Create short-lived signed JWT access token containing tenant_id and role.,src/modules/core/security.service.ts,Mapped
+Function/Service,backend/app/core/security.py,create_refresh_token,30-40,Create long-lived signed JWT refresh token.,src/modules/core/security.service.ts,Mapped
+Function/Service,backend/app/core/security.py,decode_token,42-44,Decode and validate a JWT token.,src/modules/core/security.service.ts,Mapped
+Function/Service,backend/app/models/entities.py,utc_now,14-15,Function utc_now,src/modules/models/entities.service.ts,Mapped
+Enum,backend/app/models/entities.py,UserRole,17-21,Class UserRole,src/common/enums/userrole.enum.ts,Mapped
+Enum,backend/app/models/entities.py,SurveyState,23-34,Class SurveyState,src/common/enums/surveystate.enum.ts,Mapped
+ORM Entity,backend/app/models/entities.py,Tenant,36-42,Class Tenant,src/database/entities/tenant.entity.ts,Mapped
+ORM Entity,backend/app/models/entities.py,User,44-58,Class User,src/database/entities/user.entity.ts,Mapped
+ORM Entity,backend/app/models/entities.py,Campaign,60-75,Class Campaign,src/database/entities/campaign.entity.ts,Mapped
+ORM Entity,backend/app/models/entities.py,Survey,77-94,Class Survey,src/database/entities/survey.entity.ts,Mapped
+ORM Entity,backend/app/models/entities.py,Consent,96-106,Class Consent,src/database/entities/consent.entity.ts,Mapped
+ORM Entity,backend/app/models/entities.py,AudioObject,108-119,Class AudioObject,src/database/entities/audioobject.entity.ts,Mapped
+ORM Entity,backend/app/models/entities.py,EvidenceBundle,121-131,Class EvidenceBundle,src/database/entities/evidencebundle.entity.ts,Mapped
+ORM Entity,backend/app/models/entities.py,Transcript,133-146,Class Transcript,src/database/entities/transcript.entity.ts,Mapped
+ORM Entity,backend/app/models/entities.py,Classification,148-164,Class Classification,src/database/entities/classification.entity.ts,Mapped
+ORM Entity,backend/app/models/entities.py,FraudSignal,166-176,Class FraudSignal,src/database/entities/fraudsignal.entity.ts,Mapped
+ORM Entity,backend/app/models/entities.py,FraudScore,178-187,Class FraudScore,src/database/entities/fraudscore.entity.ts,Mapped
+ORM Entity,backend/app/models/entities.py,ReviewEvent,189-200,Class ReviewEvent,src/database/entities/reviewevent.entity.ts,Mapped
+ORM Entity,backend/app/models/entities.py,AccessLog,202-213,Class AccessLog,src/database/entities/accesslog.entity.ts,Mapped
+ORM Entity,backend/app/models/entities.py,RetentionPolicy,215-225,Class RetentionPolicy,src/database/entities/retentionpolicy.entity.ts,Mapped
+ORM Entity,backend/app/models/entities.py,VerificationCallback,227-239,Class VerificationCallback,src/database/entities/verificationcallback.entity.ts,Mapped
+DTO,backend/app/schemas/dtos.py,TokenResponse,7-14,Class TokenResponse,src/modules/dtos/dto/tokenresponse.dto.ts,Mapped
+DTO,backend/app/schemas/dtos.py,LoginRequest,16-18,Class LoginRequest,src/modules/dtos/dto/loginrequest.dto.ts,Mapped
+DTO,backend/app/schemas/dtos.py,RefreshTokenRequest,20-21,Class RefreshTokenRequest,src/modules/dtos/dto/refreshtokenrequest.dto.ts,Mapped
+DTO,backend/app/schemas/dtos.py,UserCreate,23-27,Class UserCreate,src/modules/dtos/dto/usercreate.dto.ts,Mapped
+DTO,backend/app/schemas/dtos.py,UserResponse,29-35,Class UserResponse,src/modules/dtos/dto/userresponse.dto.ts,Mapped
+DTO,backend/app/schemas/dtos.py,TenantCreate,38-40,Class TenantCreate,src/modules/dtos/dto/tenantcreate.dto.ts,Mapped
+DTO,backend/app/schemas/dtos.py,TenantResponse,42-46,Class TenantResponse,src/modules/dtos/dto/tenantresponse.dto.ts,Mapped
+DTO,backend/app/schemas/dtos.py,CampaignCreate,49-53,Class CampaignCreate,src/modules/dtos/dto/campaigncreate.dto.ts,Mapped
+DTO,backend/app/schemas/dtos.py,CampaignResponse,55-62,Class CampaignResponse,src/modules/dtos/dto/campaignresponse.dto.ts,Mapped
+DTO,backend/app/schemas/dtos.py,ConsentCreate,65-70,Class ConsentCreate,src/modules/dtos/dto/consentcreate.dto.ts,Mapped
+DTO,backend/app/schemas/dtos.py,ConsentResponse,72-80,Class ConsentResponse,src/modules/dtos/dto/consentresponse.dto.ts,Mapped
+DTO,backend/app/schemas/dtos.py,GPSSample,83-88,Class GPSSample,src/modules/dtos/dto/gpssample.dto.ts,Mapped
+DTO,backend/app/schemas/dtos.py,EvidenceBundleCreate,90-94,Class EvidenceBundleCreate,src/modules/dtos/dto/evidencebundlecreate.dto.ts,Mapped
+DTO,backend/app/schemas/dtos.py,SurveyCreate,96-102,Class SurveyCreate,src/modules/dtos/dto/surveycreate.dto.ts,Mapped
+DTO,backend/app/schemas/dtos.py,SurveyResponse,104-112,Class SurveyResponse,src/modules/dtos/dto/surveyresponse.dto.ts,Mapped
+DTO,backend/app/schemas/dtos.py,AudioUploadReceipt,115-122,Class AudioUploadReceipt,src/modules/dtos/dto/audiouploadreceipt.dto.ts,Mapped
+DTO,backend/app/schemas/dtos.py,ReviewCorrectionCreate,125-129,Class ReviewCorrectionCreate,src/modules/dtos/dto/reviewcorrectioncreate.dto.ts,Mapped
+DTO,backend/app/schemas/dtos.py,WithdrawalRequest,132-133,Class WithdrawalRequest,src/modules/dtos/dto/withdrawalrequest.dto.ts,Mapped
+Class/Model,backend/app/services/storage.py,StorageService,7-26,Class StorageService,src/modules/storage/storageservice.service.ts,Mapped
+Class/Model,backend/app/services/storage.py,LocalDiskStorageService,28-60,Class LocalDiskStorageService,src/modules/storage/localdiskstorageservice.service.ts,Mapped
+Function/Service,backend/app/services/storage.py,get_storage_service,62-64,Function get_storage_service,src/modules/services/storage.service.ts,Mapped
+Class/Model,backend/app/services/ai/adapters.py,OpenAISpeechProvider,41-106,Class OpenAISpeechProvider,src/modules/adapters/openaispeechprovider.service.ts,Mapped
+Class/Model,backend/app/services/ai/adapters.py,OpenAIClassifierProvider,108-197,Class OpenAIClassifierProvider,src/modules/adapters/openaiclassifierprovider.service.ts,Mapped
+DTO,backend/app/services/ai/diarization.py,DiarizedSegment,11-16,Class DiarizedSegment,src/modules/diarization/dto/diarizedsegment.dto.ts,Mapped
+Class/Model,backend/app/services/ai/diarization.py,SpeakerDiarizer,18-24,Class SpeakerDiarizer,src/modules/diarization/speakerdiarizer.service.ts,Mapped
+Class/Model,backend/app/services/ai/diarization.py,RuleAndAcousticDiarizer,26-77,"Field-survey conversational turn-taking diarizer.
+In field political surveys, the surveyor initiates with questions / prompts,
+while the respondent describes localized civic complaints and life circumstances.",src/modules/diarization/ruleandacousticdiarizer.service.ts,Mapped
+Function/Service,backend/app/services/ai/eval_harness.py,calculate_word_error_rate,8-23,Calculate Word Error Rate (WER) using Levenshtein distance on words.,src/modules/ai/eval_harness.service.ts,Mapped
+Function/Service,backend/app/services/ai/eval_harness.py,evaluate_classification_metrics,25-42,"Calculate Precision, Recall, and F1 for relevance / civic categories.",src/modules/ai/eval_harness.service.ts,Mapped
+Function/Service,backend/app/services/ai/eval_harness.py,run_language_benchmark,44-112,Evaluation harness comparing transcription & classification across target pilot languages.,src/modules/ai/eval_harness.service.ts,Mapped
+DTO,backend/app/services/ai/interfaces.py,TranscriptSegment,5-8,Class TranscriptSegment,src/modules/interfaces/dto/transcriptsegment.dto.ts,Mapped
+DTO,backend/app/services/ai/interfaces.py,TranscriptionResult,10-16,Class TranscriptionResult,src/modules/interfaces/dto/transcriptionresult.dto.ts,Mapped
+DTO,backend/app/services/ai/interfaces.py,ClassifiedSegment,18-28,Class ClassifiedSegment,src/modules/interfaces/dto/classifiedsegment.dto.ts,Mapped
+DTO,backend/app/services/ai/interfaces.py,ClassificationResult,30-32,Class ClassificationResult,src/modules/interfaces/dto/classificationresult.dto.ts,Mapped
+Class/Model,backend/app/services/ai/interfaces.py,SpeechProvider,34-38,Class SpeechProvider,src/modules/interfaces/speechprovider.service.ts,Mapped
+Class/Model,backend/app/services/ai/interfaces.py,ClassifierProvider,40-48,Class ClassifierProvider,src/modules/interfaces/classifierprovider.service.ts,Mapped
+Function/Service,backend/app/services/ai/pipeline.py,process_survey_pipeline,13-109,"Executes the evidence-linking AI pipeline:
+1. Loads uploaded audio from tenant storage
+2. Runs SpeechProvider with timestamped segment extraction
+3. Runs ClassifierProvider with schema validation & prompt injection protection
+4. Persists Transcript and Classifications with model & prompt versions
+5. Transitions survey state to PROCESSED",src/modules/ai/pipeline.service.ts,Mapped
+Class/Model,backend/app/services/integrity/callbacks.py,CallbackService,14-103,Class CallbackService,src/modules/callbacks/callbackservice.service.ts,Mapped
+Function/Service,backend/app/services/integrity/fraud_engine.py,haversine_distance_meters,15-26,Calculates great-circle distance between two GPS coordinates in meters.,src/modules/integrity/fraud_engine.service.ts,Mapped
+Class/Model,backend/app/services/integrity/fraud_engine.py,FraudEvaluationResult,28-33,Class FraudEvaluationResult,src/modules/fraud_engine/fraudevaluationresult.service.ts,Mapped
+Class/Model,backend/app/services/integrity/fraud_engine.py,FraudEngine,35-246,Evaluates multi-signal integrity rules for a field survey submission.,src/modules/fraud_engine/fraudengine.service.ts,Mapped
+Class/Model,backend/app/services/methodology/export_service.py,BlackoutViolationError,17-19,Raised when an export is attempted during an active election silent period.,src/modules/export_service/blackoutviolationerror.service.ts,Mapped
+Class/Model,backend/app/services/methodology/export_service.py,ExportService,21-136,Class ExportService,src/modules/export_service/exportservice.service.ts,Mapped
+Class/Model,backend/app/services/methodology/statistics.py,SamplingAnalysisResult,13-26,Class SamplingAnalysisResult,src/modules/statistics/samplinganalysisresult.service.ts,Mapped
+Class/Model,backend/app/services/methodology/statistics.py,StatisticsService,28-153,Class StatisticsService,src/modules/statistics/statisticsservice.service.ts,Mapped
+Class/Model,backend/app/services/privacy/redaction.py,RedactionEngine,22-81,"Applies multi-rule redaction to text and transcripts.
+Preserves survey semantics while replacing personal identifiers with tokens.",src/modules/redaction/redactionengine.service.ts,Mapped
+Function/Service,backend/tests/conftest.py,db_session,21-80,Function db_session,src/modules/tests/conftest.service.ts,Mapped
+Function/Service,backend/tests/conftest.py,client,83-91,Function client,src/modules/tests/conftest.service.ts,Mapped
+Function/Service,backend/tests/conftest.py,auth_header,93-100,Function auth_header,src/modules/tests/conftest.service.ts,Mapped
+Function/Service,backend/tests/test_ai_pipeline.py,test_end_to_end_ai_processing_and_evidence_linking,8-86,"F1, F3, F4 Acceptance Criteria:
+1. Upload audio with tamper-evident evidence bundle.
+2. Process audio via pipeline.
+3. Retrieve results verifying original text, timestamped segments,
+   and separate fields (relevance, sentiment, topic, evidence_text, confidence).
+4. Verify each classified issue has exact start_ms and end_ms matching audio boundaries.",src/modules/tests/test_ai_pipeline.service.ts,Mapped
+Function/Service,backend/tests/test_auth.py,test_auth_login_success,5-17,Test valid login returns access and refresh tokens with correct tenant_id.,src/modules/tests/test_auth.service.ts,Mapped
+Function/Service,backend/tests/test_auth.py,test_auth_login_invalid_password,20-26,Test login fails with invalid credentials.,src/modules/tests/test_auth.service.ts,Mapped
+Function/Service,backend/tests/test_auth.py,test_campaign_creation_role_guard,29-44,Surveyors cannot create campaigns; only Supervisors and Admins can.,src/modules/tests/test_auth.service.ts,Mapped
+Function/Service,backend/tests/test_fraud_and_privacy.py,test_fraud_mock_gps_detected_triggers_high_risk,12-76,"F8 Acceptance Criteria:
+GPS telemetry with mock provider flag (is_mock=True) triggers MOCK_GPS_DETECTED
+and marks composite risk level as 'high'.",src/modules/tests/test_fraud_and_privacy.service.ts,Mapped
+Function/Service,backend/tests/test_fraud_and_privacy.py,test_fraud_duplicate_audio_hash_collision,79-124,"F9 Acceptance Criteria:
+Reusing identical audio across multiple surveys triggers DUPLICATE_AUDIO_HASH collision
+and flags high fraud risk.",src/modules/tests/test_fraud_and_privacy.service.ts,Mapped
+Function/Service,backend/tests/test_fraud_and_privacy.py,test_verification_callbacks_sampling_and_outcome,127-177,"F10 Acceptance Criteria:
+Stratified sampling generates audit callbacks, and supervisors can log outcomes.",src/modules/tests/test_fraud_and_privacy.service.ts,Mapped
+Function/Service,backend/tests/test_fraud_and_privacy.py,test_pii_redaction_pipeline_masks_identifiers,180-204,"F12 Acceptance Criteria:
+Detects and masks Indian mobile phones, Aadhaar, Voter IDs, and names following honorifics.",src/modules/tests/test_fraud_and_privacy.service.ts,Mapped
+Function/Service,backend/tests/test_fraud_and_privacy.py,test_speaker_diarization_identifies_interviewer_and_citizen,207-225,"F11 Acceptance Criteria:
+Diarizer classifies conversational turns between surveyor inquiries and respondent statements.",src/modules/tests/test_fraud_and_privacy.service.ts,Mapped
+Function/Service,backend/tests/test_fraud_and_privacy.py,test_end_to_end_transcript_pii_redaction_endpoint,228-258,"F12 Acceptance Criteria:
+Invoking /redact-pii persists redacted text and segments to the database.",src/modules/tests/test_fraud_and_privacy.service.ts,Mapped
+Function/Service,backend/tests/test_methodology_and_governance.py,test_accuracy_dashboard_metrics,9-28,"F13 Acceptance Criteria:
+Reports WER benchmarks across Indic languages, topic classification precision/recall,
+and measured latency percentiles.",src/modules/tests/test_methodology_and_governance.service.ts,Mapped
+Function/Service,backend/tests/test_methodology_and_governance.py,test_campaign_glossary_management,31-56,"F14 Acceptance Criteria:
+Campaigns can store and retrieve vernacular glossary terms and scheme names.",src/modules/tests/test_methodology_and_governance.service.ts,Mapped
+Function/Service,backend/tests/test_methodology_and_governance.py,test_editable_taxonomy_versioning,59-87,"F15 Acceptance Criteria:
+Campaigns can update and version their civic issue categories.",src/modules/tests/test_methodology_and_governance.service.ts,Mapped
+Function/Service,backend/tests/test_methodology_and_governance.py,test_sampling_quotas_and_post_stratification_weighting,90-135,"F16 Acceptance Criteria:
+Computes post-stratification weights, margin of error (95% CI),
+and identifies under-sampled booths.",src/modules/tests/test_methodology_and_governance.service.ts,Mapped
+Function/Service,backend/tests/test_methodology_and_governance.py,test_publication_blackout_guardrail_blocks_export,138-172,"F17 Acceptance Criteria:
+During an active election silent period, exports are blocked with 403 Forbidden.",src/modules/tests/test_methodology_and_governance.service.ts,Mapped
+Function/Service,backend/tests/test_methodology_and_governance.py,test_multi_format_exports_with_sha256_manifest,175-200,"F18 Acceptance Criteria:
+Generates verifiable CSV, JSON, and ODK exports with X-Export-SHA256 headers.",src/modules/tests/test_methodology_and_governance.service.ts,Mapped
+Function/Service,backend/tests/test_oversight_and_retention.py,test_supervisor_review_queue_and_correction_logging,10-64,"F7 Acceptance Criteria:
+1. Low-confidence and flagged classifications populate the supervisor review queue.
+2. Supervisor submits a correction with reason.
+3. ReviewEvent and AccessLog are persisted with reviewer ID, field changed, and old/new values.",src/modules/tests/test_oversight_and_retention.service.ts,Mapped
+Function/Service,backend/tests/test_oversight_and_retention.py,test_automated_retention_purge_job,67-103,"Retention automation:
+Verifies that audio older than retention threshold (30 days) is purged from storage and DB.",src/modules/tests/test_oversight_and_retention.service.ts,Mapped
+Function/Service,backend/tests/test_tenant_isolation.py,create_test_wav_bytes,7-31,Function create_test_wav_bytes,src/modules/tests/test_tenant_isolation.service.ts,Mapped
+Function/Service,backend/tests/test_tenant_isolation.py,test_cross_tenant_survey_isolation,34-107,"CRITICAL TEST: Cross-tenant attack demonstration.
+Tenant A creates a survey and uploads audio.
+Tenant B attempts to access, upload audio to, or withdraw Tenant A's survey.
+All cross-tenant attempts MUST FAIL CLOSED (404 Not Found).",src/modules/tests/test_tenant_isolation.service.ts,Mapped
+Function/Service,backend/tests/test_tenant_isolation.py,test_campaign_list_tenant_isolation,110-127,Verify that GET /campaigns strictly lists records for caller's tenant only.,src/modules/tests/test_tenant_isolation.service.ts,Mapped
+Function/Service,backend/tests/test_upload_and_integrity.py,test_survey_creation_idempotency,8-50,F5: Re-submitting the same client-generated survey_id returns the existing survey without duplication.,src/modules/tests/test_upload_and_integrity.service.ts,Mapped
+Function/Service,backend/tests/test_upload_and_integrity.py,test_audio_sha256_hash_mismatch_rejected,53-89,F6: Upload fails if the computed SHA-256 does not match the evidence bundle hash or header.,src/modules/tests/test_upload_and_integrity.service.ts,Mapped
+Function/Service,backend/tests/test_upload_and_integrity.py,test_audio_invalid_magic_bytes_rejected,92-124,SEC-07: Upload fails if file has a .wav extension but contains non-audio bytes.,src/modules/tests/test_upload_and_integrity.service.ts,Mapped
+Function/Service,backend/tests/test_upload_and_integrity.py,test_consent_withdrawal_purges_audio,127-166,F2 & DPDP Act 2023: Withdrawal marks survey WITHDRAWN and purges audio.,src/modules/tests/test_upload_and_integrity.service.ts,Mapped
+Config/Env,backend/app/core/config.py,ENVIRONMENT,Field Definition,"Type: <class 'str'>, Default: development",src/config/configuration.ts,Mapped
+Config/Env,backend/app/core/config.py,LOG_LEVEL,Field Definition,"Type: <class 'str'>, Default: INFO",src/config/configuration.ts,Mapped
+Config/Env,backend/app/core/config.py,DATABASE_URL,Field Definition,"Type: <class 'str'>, Default: postgresql+asyncpg://survey_admin:dev_secret_pw_change_me@localhost:5432/field_survey_db",src/config/configuration.ts,Mapped
+Config/Env,backend/app/core/config.py,JWT_SECRET_KEY,Field Definition,"Type: <class 'str'>, Default: dev_insecure_secret_key_must_be_changed_in_prod_64_bytes_len_12345678",src/config/configuration.ts,Mapped
+Config/Env,backend/app/core/config.py,JWT_ALGORITHM,Field Definition,"Type: <class 'str'>, Default: HS256",src/config/configuration.ts,Mapped
+Config/Env,backend/app/core/config.py,ACCESS_TOKEN_EXPIRE_MINUTES,Field Definition,"Type: <class 'int'>, Default: 30",src/config/configuration.ts,Mapped
+Config/Env,backend/app/core/config.py,REFRESH_TOKEN_EXPIRE_DAYS,Field Definition,"Type: <class 'int'>, Default: 7",src/config/configuration.ts,Mapped
+Config/Env,backend/app/core/config.py,STORAGE_BACKEND,Field Definition,"Type: <class 'str'>, Default: local",src/config/configuration.ts,Mapped
+Config/Env,backend/app/core/config.py,LOCAL_STORAGE_DIR,Field Definition,"Type: <class 'str'>, Default: ./storage_data",src/config/configuration.ts,Mapped
+Config/Env,backend/app/core/config.py,S3_ENDPOINT_URL,Field Definition,"Type: typing.Optional[str], Default: http://localhost:9000",src/config/configuration.ts,Mapped
+Config/Env,backend/app/core/config.py,S3_ACCESS_KEY,Field Definition,"Type: typing.Optional[str], Default: minio_admin",src/config/configuration.ts,Mapped
+Config/Env,backend/app/core/config.py,S3_SECRET_KEY,Field Definition,"Type: typing.Optional[str], Default: minio_dev_password_change_me",src/config/configuration.ts,Mapped
+Config/Env,backend/app/core/config.py,S3_BUCKET_NAME,Field Definition,"Type: <class 'str'>, Default: field-survey-audio",src/config/configuration.ts,Mapped
+Config/Env,backend/app/core/config.py,S3_REGION,Field Definition,"Type: <class 'str'>, Default: ap-south-1",src/config/configuration.ts,Mapped
+Config/Env,backend/app/core/config.py,OPENAI_API_KEY,Field Definition,"Type: typing.Optional[str], Default: None",src/config/configuration.ts,Mapped
+Config/Env,backend/app/core/config.py,WHISPER_MODEL,Field Definition,"Type: <class 'str'>, Default: whisper-1",src/config/configuration.ts,Mapped
+Config/Env,backend/app/core/config.py,CLASSIFIER_MODEL,Field Definition,"Type: <class 'str'>, Default: gpt-4o-mini",src/config/configuration.ts,Mapped
+Config/Env,backend/app/core/config.py,DPDP_DPO_NAME,Field Definition,"Type: <class 'str'>, Default: Data Protection Officer",src/config/configuration.ts,Mapped
+Config/Env,backend/app/core/config.py,DPDP_DPO_EMAIL,Field Definition,"Type: <class 'str'>, Default: dpo@fieldsurvey.internal",src/config/configuration.ts,Mapped
+Config/Env,backend/app/core/config.py,RETENTION_AUDIO_DAYS,Field Definition,"Type: <class 'int'>, Default: 30",src/config/configuration.ts,Mapped
+Config/Env,backend/app/core/config.py,RETENTION_TRANSCRIPT_DAYS,Field Definition,"Type: <class 'int'>, Default: 180",src/config/configuration.ts,Mapped
+Config/Env,backend/app/core/config.py,MAX_AUDIO_BYTES,Field Definition,"Type: <class 'int'>, Default: 26214400",src/config/configuration.ts,Mapped
+Config/Env,backend/app/core/config.py,MAX_AUDIO_DURATION_SECONDS,Field Definition,"Type: <class 'int'>, Default: 600",src/config/configuration.ts,Mapped
+Dependency,backend/requirements.txt,fastapi>=0.111.0,Dependency Line,Python dependency fastapi,"package.json dependencies: @nestjs/core, @nestjs/common, @nestjs/platform-express",Mapped
+Dependency,backend/requirements.txt,uvicorn[standard]>=0.30.0,Dependency Line,Python dependency uvicorn[standard],package.json dependencies: Built-in Node.js HTTP server / NestJS runtime,Mapped
+Dependency,backend/requirements.txt,pydantic>=2.7.0,Dependency Line,Python dependency pydantic,"package.json dependencies: class-validator, class-transformer",Mapped
+Dependency,backend/requirements.txt,pydantic-settings>=2.2.0,Dependency Line,Python dependency pydantic-settings,package.json dependencies: @nestjs/config,Mapped
+Dependency,backend/requirements.txt,sqlalchemy>=2.0.30,Dependency Line,Python dependency sqlalchemy,"package.json dependencies: typeorm, @nestjs/typeorm",Mapped
+Dependency,backend/requirements.txt,asyncpg>=0.29.0,Dependency Line,Python dependency asyncpg,package.json dependencies: pg (node-postgres),Mapped
+Dependency,backend/requirements.txt,alembic>=1.13.0,Dependency Line,Python dependency alembic,package.json dependencies: typeorm migration CLI,Mapped
+Dependency,backend/requirements.txt,pyjwt>=2.8.0,Dependency Line,Python dependency pyjwt,"package.json dependencies: @nestjs/jwt, passport-jwt",Mapped
+Dependency,backend/requirements.txt,passlib[argon2]>=1.7.4,Dependency Line,Python dependency passlib[argon2],package.json dependencies: argon2 (npm),Mapped
+Dependency,backend/requirements.txt,argon2-cffi>=23.1.0,Dependency Line,Python dependency argon2-cffi,package.json dependencies: argon2 (npm),Mapped
+Dependency,backend/requirements.txt,python-multipart>=0.0.9,Dependency Line,Python dependency python-multipart,"package.json dependencies: multer, @types/multer",Mapped
+Dependency,backend/requirements.txt,aiofiles>=23.2.1,Dependency Line,Python dependency aiofiles,package.json dependencies: fs/promises (node:fs/promises),Mapped
+Dependency,backend/requirements.txt,httpx>=0.27.0,Dependency Line,Python dependency httpx,"package.json dependencies: @nestjs/axios, axios",Mapped
+Dependency,backend/requirements.txt,pytest>=8.2.0,Dependency Line,Python dependency pytest,"package.json dependencies: jest, ts-jest, @types/jest",Mapped
+Dependency,backend/requirements.txt,pytest-asyncio>=0.23.0,Dependency Line,Python dependency pytest-asyncio,package.json dependencies: jest (native async support),Mapped
+Migration,backend/alembic/versions/f5023a8bf582_001_initial_schema.py,f5023a8bf582_001_initial_schema.py,Full file,Initial database schema migration (15 tables),src/database/migrations/f5023a8bf582_001_initial_schema.ts,Mapped
+Test,backend/tests/test_ai_pipeline.py,test_ai_pipeline.py,Full test suite,Automated test suite test_ai_pipeline.py,test/ai_pipeline.e2e-spec.ts,Mapped
+Test,backend/tests/test_auth.py,test_auth.py,Full test suite,Automated test suite test_auth.py,test/auth.e2e-spec.ts,Mapped
+Test,backend/tests/test_fraud_and_privacy.py,test_fraud_and_privacy.py,Full test suite,Automated test suite test_fraud_and_privacy.py,test/fraud_and_privacy.e2e-spec.ts,Mapped
+Test,backend/tests/test_methodology_and_governance.py,test_methodology_and_governance.py,Full test suite,Automated test suite test_methodology_and_governance.py,test/methodology_and_governance.e2e-spec.ts,Mapped
+Test,backend/tests/test_oversight_and_retention.py,test_oversight_and_retention.py,Full test suite,Automated test suite test_oversight_and_retention.py,test/oversight_and_retention.e2e-spec.ts,Mapped
+Test,backend/tests/test_tenant_isolation.py,test_tenant_isolation.py,Full test suite,Automated test suite test_tenant_isolation.py,test/tenant_isolation.e2e-spec.ts,Mapped
+Test,backend/tests/test_upload_and_integrity.py,test_upload_and_integrity.py,Full test suite,Automated test suite test_upload_and_integrity.py,test/upload_and_integrity.e2e-spec.ts,Mapped

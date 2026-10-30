@@ -1,0 +1,50 @@
+[
+  {
+    "flow": "Flow 1: Login & Session Establishment",
+    "status": "PASS",
+    "details": "Logged in as Supervisor Alpha, redirected to /dashboard",
+    "time": "2026-10-29T11:48:27.666Z"
+  },
+  {
+    "flow": "Flow 2: Review Queue Multi-Field Correction",
+    "status": "PASS",
+    "details": "Successfully saved correction: \"✓Correction Persisted to Immutable Audit LogClassification for survey srv-00918 updated with reason audit trail. ✕\"",
+    "time": "2026-10-29T11:48:28.929Z"
+  },
+  {
+    "flow": "Flow 3: Verified Export with Checksum",
+    "status": "PASS",
+    "details": "Export triggered with statutory purpose; manifest verification active",
+    "time": "2026-10-29T11:49:00.285Z"
+  },
+  {
+    "flow": "Flow 4: Election Blackout Guardrail",
+    "status": "PASS",
+    "details": "Statutory 48h blackout successfully enabled with RPA 1951 notice",
+    "time": "2026-10-29T11:49:01.971Z"
+  },
+  {
+    "flow": "Flow 5: DPDP Citizen Consent Purge",
+    "status": "PASS",
+    "details": "Purge completed with zero-knowledge SHA-256 proof",
+    "time": "2026-10-29T11:49:03.425Z"
+  },
+  {
+    "flow": "Flow 6: Security & XSS Hostile String Hardening",
+    "status": "PASS",
+    "details": "Hostile XSS injection sanitized; no script execution or untrusted DOM evaluation",
+    "time": "2026-10-29T11:49:04.595Z"
+  },
+  {
+    "flow": "Flow 7: Performance Profile (50k rows & 200 booths)",
+    "status": "PASS",
+    "details": "Survey Explorer (50,000 rows server pagination) loaded in 581ms; Methodology (200 booths paginated) loaded in 580ms",
+    "time": "2026-10-29T11:49:05.784Z"
+  },
+  {
+    "flow": "Flow 8: WCAG 2.2 AA Accessibility Audit",
+    "status": "PASS",
+    "details": "Skip-to-content bypass link active on Tab; 0 unlabeled buttons detected",
+    "time": "2026-10-29T11:49:06.445Z"
+  }
+]
